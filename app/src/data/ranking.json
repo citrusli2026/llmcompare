@@ -46,7 +46,7 @@
       "has_speed": true,
       "has_pricing": true,
       "data_complete": false,
-      "tools_calling": null
+      "tools_calling": true
     },
     "meta": {
       "context_window": 1000000,
@@ -55,8 +55,19 @@
       "release_date": "2026-10-28",
       "knowledge_cutoff": null,
       "omniscience": 53.5,
-      "modalities": null,
-      "max_output_tokens": null
+      "modalities": {
+        "input": [
+          "audio",
+          "file",
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "max_output_tokens": 943718
     },
     "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
     "vendor_links": {
@@ -64,11 +75,14 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": null,
-    "openrouter_pricing": null,
+    "openrouter_weekly_tokens": 311131289761,
+    "openrouter_pricing": {
+      "prompt": 2.0,
+      "completion": 10.0
+    },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 48.9
+    "data_completeness_pct": 54.9
   },
   {
     "id": "claude-opus-5-5",
@@ -144,7 +158,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 6737864789451,
+    "openrouter_weekly_tokens": 6994340241625,
     "openrouter_pricing": {
       "prompt": 4.0,
       "completion": 20.0
@@ -238,14 +252,14 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 172729959185,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 10.0,
       "completion": 50.0
     },
     "arena_rankings": {},
     "arena_votes": 5057,
-    "data_completeness_pct": 66.2
+    "data_completeness_pct": 63.9
   },
   {
     "id": "gpt-6-1-sol",
@@ -321,7 +335,7 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 3938984070120,
+    "openrouter_weekly_tokens": 4105729784609,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -404,7 +418,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 2355865094672,
+    "openrouter_weekly_tokens": 2421277227940,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -487,7 +501,7 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 1021291548335,
+    "openrouter_weekly_tokens": 1216018310725,
     "openrouter_pricing": {
       "prompt": 1.0,
       "completion": 5.0
@@ -572,7 +586,7 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 1212688561065,
+    "openrouter_weekly_tokens": 961316310776,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -739,14 +753,14 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": null,
+    "openrouter_weekly_tokens": 639662252186,
     "openrouter_pricing": {
       "prompt": 10.0,
       "completion": 50.0
     },
     "arena_rankings": {},
     "arena_votes": 11800,
-    "data_completeness_pct": 60.2
+    "data_completeness_pct": 62.4
   },
   {
     "id": "kimi-k3-1-pro",
@@ -823,7 +837,7 @@
     },
     "license": "MIT",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 4115975604625,
+    "openrouter_weekly_tokens": 4321807008002,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -906,7 +920,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 67353121877,
+    "openrouter_weekly_tokens": 6994340241625,
     "openrouter_pricing": {
       "prompt": 5.0,
       "completion": 25.0
@@ -1261,7 +1275,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 2638232563288,
+    "openrouter_weekly_tokens": 2812293256417,
     "openrouter_pricing": {
       "prompt": 0.1,
       "completion": 0.5
@@ -1344,14 +1358,14 @@
       "console": "https://console.x.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": null,
+    "openrouter_weekly_tokens": 497293214948,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 6.0
     },
     "arena_rankings": {},
     "arena_votes": 3734,
-    "data_completeness_pct": 52.6
+    "data_completeness_pct": 54.9
   },
   {
     "id": "tencent-hy4",
@@ -1427,7 +1441,7 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 10060100268535,
+    "openrouter_weekly_tokens": 19826630276711,
     "openrouter_pricing": {
       "prompt": 0.42,
       "completion": 1.25
@@ -1605,9 +1619,9 @@
     },
     "license": "DeepSeek License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 56041639123171,
+    "openrouter_weekly_tokens": 56932262447461,
     "openrouter_pricing": {
-      "prompt": 0.01,
+      "prompt": 0.04,
       "completion": 0.5
     },
     "arena_rankings": {},
@@ -1770,10 +1784,10 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 3642040524035,
+    "openrouter_weekly_tokens": 3780947047445,
     "openrouter_pricing": {
-      "prompt": 0.07,
-      "completion": 1.4
+      "prompt": 0.08,
+      "completion": 3.6
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -1938,7 +1952,7 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 1564739304306,
+    "openrouter_weekly_tokens": 1604554598495,
     "openrouter_pricing": {
       "prompt": 0.83,
       "completion": 4.12
@@ -2006,24 +2020,23 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "audio"
+          "image"
         ],
         "output": [
           "text"
         ]
       },
-      "max_output_tokens": 471859
+      "max_output_tokens": 943718
     },
     "url": "https://artificialanalysis.ai/models/inkling-2-small",
     "vendor_links": {
       "homepage": "https://thinkingmachines.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": 109130231028,
+    "openrouter_weekly_tokens": 706835180759,
     "openrouter_pricing": {
-      "prompt": 1.0,
-      "completion": 4.05
+      "prompt": 0.3,
+      "completion": 1.0
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -2105,7 +2118,7 @@
     },
     "license": "XiaomiMiMo License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 1116152847734,
+    "openrouter_weekly_tokens": 1002911767351,
     "openrouter_pricing": {
       "prompt": 0.43,
       "completion": 0.87
@@ -2276,7 +2289,7 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 5369329410707,
+    "openrouter_weekly_tokens": 3432512208455,
     "openrouter_pricing": {
       "prompt": 0.07,
       "completion": 0.3
@@ -2360,7 +2373,7 @@
     },
     "license": "StepFun License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 6989526861170,
+    "openrouter_weekly_tokens": 6570780809638,
     "openrouter_pricing": {
       "prompt": 1.0,
       "completion": 2.7
@@ -2444,9 +2457,9 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 13505859628074,
+    "openrouter_weekly_tokens": 11801522728882,
     "openrouter_pricing": {
-      "prompt": 0.03,
+      "prompt": 0.04,
       "completion": 0.08
     },
     "arena_rankings": {},
@@ -2529,7 +2542,7 @@
     },
     "license": "XiaomiMiMo License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 2259465119379,
+    "openrouter_weekly_tokens": 3849116642949,
     "openrouter_pricing": {
       "prompt": 0.14,
       "completion": 0.28
@@ -2876,7 +2889,7 @@
     },
     "license": "DeepSeek License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 772252794475,
+    "openrouter_weekly_tokens": 731908901556,
     "openrouter_pricing": {
       "prompt": 0.11,
       "completion": 4.44
@@ -2964,7 +2977,7 @@
       "output": 16.8,
       "source": "platform.minimaxi.com"
     },
-    "openrouter_weekly_tokens": 680992579002,
+    "openrouter_weekly_tokens": 621460603522,
     "openrouter_pricing": {
       "prompt": 0.3,
       "completion": 1.2
@@ -3188,7 +3201,7 @@
       "output": 100.0,
       "source": "platform.kimi.com"
     },
-    "openrouter_weekly_tokens": 1985673832024,
+    "openrouter_weekly_tokens": 1144473640642,
     "openrouter_pricing": {
       "prompt": 0.19,
       "completion": 16.0
@@ -3270,7 +3283,7 @@
       "homepage": "https://thinkingmachines.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": 109130231028,
+    "openrouter_weekly_tokens": 706835180759,
     "openrouter_pricing": {
       "prompt": 0.45,
       "completion": 1.2
@@ -3352,14 +3365,14 @@
       "homepage": "https://thinkingmachines.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": 109130231028,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 1.0,
       "completion": 4.05
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "data_completeness_pct": 63.9
   },
   {
     "id": "nemotron-3-ultra",
@@ -3433,7 +3446,7 @@
       "console": "https://build.nvidia.com"
     },
     "license": "NVIDIA Open License",
-    "openrouter_weekly_tokens": 2927274262609,
+    "openrouter_weekly_tokens": 3204943825548,
     "openrouter_pricing": {
       "prompt": 0.6,
       "completion": 2.4
@@ -3847,14 +3860,14 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 140303751450,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 4.0,
       "completion": 20.0
     },
     "arena_rankings": {},
     "arena_votes": 36656,
-    "data_completeness_pct": 62.4
+    "data_completeness_pct": 60.2
   },
   {
     "id": "grok-build-0-1-0616",
@@ -4013,7 +4026,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 429908299809,
+    "openrouter_weekly_tokens": 311012311328,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -4420,14 +4433,14 @@
       "output": 8,
       "source": "OR (无国内官价, ¥按$×7折算)"
     },
-    "openrouter_weekly_tokens": 232903269933,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 0.2,
       "completion": 1.15
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 73.7
+    "data_completeness_pct": 71.4
   },
   {
     "id": "deepseek-v4-1-flash",
@@ -4494,7 +4507,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 943718
+      "max_output_tokens": 393216
     },
     "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-non-reasoning",
     "vendor_links": {
@@ -4503,10 +4516,10 @@
     },
     "license": "DeepSeek License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 17689423091461,
+    "openrouter_weekly_tokens": 15806862892649,
     "openrouter_pricing": {
       "prompt": 0.05,
-      "completion": 0.57
+      "completion": 0.2
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -4577,7 +4590,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 943718
+      "max_output_tokens": 393216
     },
     "url": "https://artificialanalysis.ai/models/deepseek-v4-flash-vision",
     "vendor_links": {
@@ -4586,10 +4599,10 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 17689423091461,
+    "openrouter_weekly_tokens": 15806862892649,
     "openrouter_pricing": {
       "prompt": 0.05,
-      "completion": 0.57
+      "completion": 0.2
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -5138,7 +5151,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 72667973898,
+    "openrouter_weekly_tokens": 6994340241625,
     "openrouter_pricing": {
       "prompt": 5.0,
       "completion": 25.0
@@ -5233,7 +5246,7 @@
     },
     "license": "Apache 2.0",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 788997223036,
+    "openrouter_weekly_tokens": 1196609712589,
     "openrouter_pricing": {
       "prompt": 0.15,
       "completion": 0.47
@@ -5295,7 +5308,7 @@
       "has_speed": false,
       "has_pricing": false,
       "data_complete": false,
-      "tools_calling": null
+      "tools_calling": true
     },
     "meta": {
       "context_window": 262144,
@@ -5304,17 +5317,27 @@
       "release_date": "2026-07-14",
       "knowledge_cutoff": null,
       "omniscience": null,
-      "modalities": null,
-      "max_output_tokens": null
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "max_output_tokens": 235929
     },
     "url": "https://artificialanalysis.ai/models/motif-0714",
     "vendor_links": {},
     "license": null,
     "openrouter_weekly_tokens": null,
-    "openrouter_pricing": null,
+    "openrouter_pricing": {
+      "prompt": 0.3,
+      "completion": 1.2
+    },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 26.3
+    "data_completeness_pct": 30.1
   },
   {
     "id": "ling-3-1-flash",
@@ -5473,14 +5496,14 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 167661140632,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 0.75,
       "completion": 3.75
     },
     "arena_rankings": {},
     "arena_votes": 21539,
-    "data_completeness_pct": 47.4
+    "data_completeness_pct": 45.1
   },
   {
     "id": "hy3",
@@ -5555,7 +5578,7 @@
     },
     "license": "Tencent License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 2629424563179,
+    "openrouter_weekly_tokens": 2107189013921,
     "openrouter_pricing": {
       "prompt": 0.08,
       "completion": 0.33
@@ -5721,14 +5744,14 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": null,
+    "openrouter_weekly_tokens": 639662252186,
     "openrouter_pricing": {
       "prompt": 10.0,
       "completion": 50.0
     },
     "arena_rankings": {},
     "arena_votes": 38387,
-    "data_completeness_pct": 60.2
+    "data_completeness_pct": 62.4
   },
   {
     "id": "muse-spark-1-1",
@@ -5901,7 +5924,7 @@
       "output": 28.0,
       "source": "open.bigmodel.cn/pricing"
     },
-    "openrouter_weekly_tokens": 878767690013,
+    "openrouter_weekly_tokens": 948194615888,
     "openrouter_pricing": {
       "prompt": 0.01,
       "completion": 6.8
@@ -6051,7 +6074,7 @@
     },
     "license": "DeepSeek License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 3403514178365,
+    "openrouter_weekly_tokens": 3272679083526,
     "openrouter_pricing": {
       "prompt": 0.04,
       "completion": 0.3

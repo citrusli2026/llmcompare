@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-11-08T23:24:25.835332+00:00",
+  "generated_at": "2026-11-14T22:10:20.858087+00:00",
   "version": "1.0",
   "partial_update": true,
   "sources": {
     "artificial_analysis": {
-      "ok": true,
+      "ok": false,
       "cached": true,
-      "degraded": false,
-      "error": null,
+      "degraded": true,
+      "error": "============================================================\nStep 1/3: Downloading RSC payload...\n  URL: https://artificialanalysis.ai/models/gpt-5-5\n  ✅ Downloaded 0.5 MB\n\nStep 2/3: Parsing model data...\n  ⚠️ 未找到含 intelligenceIndex 的 models 数组\n  ⚠️ 新旧格式均未匹配到模型数据\n  ⚠️ 仅解析到 0 个模型 (<100)，尝试下一个备用 URL...\n  URL: https://artificialanalysis.ai/models/claude-opus-5\n  ✅ Downloaded 0.6 MB\n\nStep 2/3: Parsing model data...\n  候选 models 数组: 5 项, 1 有 intelligenceIndex\n  ✅ 使用 models 数组 (详情页全量): 5 模型\n  ℹ️ 上游已下线指",
       "coverage": 0.589
     },
     "openrouter": {
       "ok": true,
-      "cached": true,
+      "cached": false,
       "degraded": false,
       "error": null,
-      "coverage": 0.493,
-      "pricing_coverage": 0.877
+      "coverage": 0.479,
+      "pricing_coverage": 0.904
     },
     "arena": {
       "ok": false,
       "cached": true,
       "degraded": true,
-      "error": "============================================================\nFetching Arena Leaderboard snapshots...\nLatest announced snapshot date: 2026-11-08\n  [SKIP] 2026-11-08: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-07: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-06: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-05: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-04: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-03: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-02: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-01: 上游无榜单数据（空快照）\n[OK] 使用缓存 Arena 数据（上游没有可用快照（镜像自 2026-10 起持续为空））",
+      "error": "============================================================\nFetching Arena Leaderboard snapshots...\nLatest announced snapshot date: 2026-11-14\n  [SKIP] 2026-11-14: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-13: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-12: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-11: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-10: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-09: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-08: 上游无榜单数据（空快照）\n  [SKIP] 2026-11-07: 上游无榜单数据（空快照）\n[OK] 使用缓存 Arena 数据（上游没有可用快照（镜像自 2026-10 起持续为空））",
       "coverage": 0.151
     }
   },
