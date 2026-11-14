@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-14T22:10:20.858087+00:00",
+  "generated_at": "2026-11-14T23:36:51.033914+00:00",
   "version": "1.0",
   "partial_update": true,
   "sources": {
@@ -12,7 +12,7 @@
     },
     "openrouter": {
       "ok": true,
-      "cached": false,
+      "cached": true,
       "degraded": false,
       "error": null,
       "coverage": 0.479,
