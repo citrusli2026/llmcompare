@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:34:32.254688+00:00",
+  "generated_at": "2026-12-30T23:54:30.389882+00:00",
   "version": "1.0",
   "manual_price_verified_at": "2026-12-30",
   "partial_update": true,
@@ -14,18 +14,18 @@
     },
     "openrouter": {
       "ok": true,
-      "cached": true,
+      "cached": false,
       "degraded": false,
       "error": null,
       "coverage": 0.425,
       "pricing_coverage": 0.849,
-      "data_as_of": "2026-12-30T10:05:39.198252+00:00"
+      "data_as_of": "2026-12-30T23:54:30.389948+00:00"
     },
     "arena": {
-      "ok": true,
-      "cached": false,
-      "degraded": false,
-      "error": null,
+      "ok": false,
+      "cached": true,
+      "degraded": true,
+      "error": "============================================================\nFetching Arena Leaderboard snapshots...\n  [ERROR] All 1 fetch attempts failed for https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=text_style_control&split=latest&where=%22category%22%3D%27overall%27&offset=0&length=100: The read operation timed out\n[WARN] official Arena text_style_control: missing or partial API response\n[WARN] Invalid or unavailable official Arena text_style_control snapsh",
       "coverage": 0.671,
       "data_as_of": "2026-12-28"
     }

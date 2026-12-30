@@ -2581,8 +2581,8 @@
     "cn_pricing": null,
     "openrouter_weekly_tokens": 2500107144550,
     "openrouter_pricing": {
-      "prompt": 0.15,
-      "completion": 0.6
+      "prompt": 0.07,
+      "completion": 0.3
     },
     "arena_rankings": {
       "code": {
