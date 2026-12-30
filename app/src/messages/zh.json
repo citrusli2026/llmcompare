@@ -8,7 +8,7 @@
     "brand": "模型图鉴"
   },
   "home": {
-    "badge": "2026年11月14日最新数据",
+    "badge": "2026年12月30日部分更新",
     "heroTitle": "AI 模型选型助手",
     "heroDesc": "60+ 全球 AI 模型 — 智能排名 / 热门调用，帮你快速选型",
     "footer": "AI 模型选型助手 — 按智能排名和调用热度推荐模型",
@@ -25,7 +25,9 @@
     "sceneCoding": "编程",
     "sceneCodingDesc": "代码能力排名",
     "sceneAgentic": "Agent",
-    "sceneAgenticDesc": "工具调用与任务执行"
+    "sceneAgenticDesc": "工具调用与任务执行",
+    "partialDataNotice": "部分数据源暂未恢复。基准评分可能来自历史快照，价格与榜单按各自来源更新。",
+    "statsUpdatedValue": "12-30"
   },
   "models": {
     "title": "模型目录",
@@ -137,9 +139,9 @@
     "filterDesc": "从 Artificial Analysis 全球模型中按三档条件筛选：Large 尺寸、前沿标杆、或智能分≥30（补回高性价比中小模型），同系列旧代自动排除。活跃集默认保留 180 天内发布的模型。注入 Arena 排行榜与 OpenRouter 热度数据，按智能分统一排名。",
     "sourceTitle": "数据来源",
     "sourcePriceTitle": "模型官网",
-    "sourceDesc": "Artificial Analysis 是权威大模型评测机构，提供标准化基准测试，其 Intelligence Index 综合 MMLU、HumanEval、MATH 等基准，评估推理、编程和数学能力。",
+    "sourceDesc": "Artificial Analysis 提供智能指数与单项基准。编程及 Agent 指数已停止发布，本站展示已有历史数据或有明确来源的同类基准，不视为最新官方指数。",
     "priceDetail": "从各模型官网获取官方定价，详情页同时展示官价与 OpenRouter 定价，列表页统一用 OpenRouter 价格便于横向对比，每周更新。",
-    "arenaDesc": "lmarena.ai（原 Chatbot Arena）是全球最大的众测 LLM 排行榜，基于真人盲测投票生成 ELO 分数。本站采集其文本对话、编程和视觉三榜数据，作为第三方真实使用体验的参考。",
+    "arenaDesc": "Arena 真人盲测榜单采用 Bradley–Terry 评级；本站使用官方 CC BY 4.0 数据集的文本、WebDev 编程和视觉总体榜单，作为独立第三方参考。",
     "orDesc": "全球最大 LLM API 路由平台，提供统一 API 访问，每周公布各模型 Token 消耗排名。本站采集其公开的周度消耗排名和 API 定价，消耗量反映真实热度，定价反映市场行情。",
     "disclaimerDesc": "本图鉴仅供参考，不构成投资或使用建议。模型性能因场景而异，实际体验可能与数据有差异。",
     "updateFreq": "数据定期更新",
@@ -163,7 +165,10 @@
     "coverageNote": "覆盖率 = 该数据源有值的模型数 / 总收录模型数。部分新模型或闭源模型可能暂缺 Arena/OpenRouter 数据。",
     "changelogTitle": "最近更新",
     "changelogDesc": "{date} 数据刷新，共收录 {total} 个模型。",
-    "changelogEmpty": "本次刷新无显著变化。"
+    "changelogEmpty": "本次刷新无显著变化。",
+    "sourceStale": "历史快照 / 降级",
+    "sourceAsOf": "数据日期",
+    "sourceDateUnknown": "未知"
   },
   "product": {
     "backLink": "返回模型目录",

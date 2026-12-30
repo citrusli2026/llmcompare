@@ -67,8 +67,14 @@ def run(cmd, cwd=None, exit_on_error=True):
     if DRY_RUN:
         print(f"  [DRY-RUN] {cmd}")
         return "", 0
-    result = subprocess.run(cmd, shell=True, cwd=cwd or str(BASE),
-                            capture_output=True, text=True, timeout=300)
+    try:
+        result = subprocess.run(cmd, shell=True, cwd=cwd or str(BASE),
+                                capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        if exit_on_error:
+            fail(f"命令超时: {cmd}")
+            sys.exit(2)
+        return "命令超时（300 秒）", 124
     # 合并 stdout + stderr，确保构建/测试等命令的错误信息不会丢失
     combined = (result.stdout or "") + (result.stderr or "")
     if result.returncode != 0 and exit_on_error:
@@ -154,11 +160,21 @@ fetch_status = {"AA": {"ok": False, "cached": False, "degraded": False, "error":
                 "OpenRouter": {"ok": False, "cached": False, "degraded": False, "error": None},
                 "Arena": {"ok": False, "cached": False, "degraded": False, "error": None}}
 
+# Last successfully published data, not the potentially incomplete raw cache.
+try:
+    previous_meta = json.loads((APP / "app/src/data/ranking-meta.json").read_text())
+except (OSError, ValueError):
+    previous_meta = {}
+source_keys = {"AA": "artificial_analysis", "OpenRouter": "openrouter", "Arena": "arena"}
+
 if SKIP_FETCH:
     ok("--skip-fetch 标记, 跳过所有抓取")
+    for name, cache_rel, _ in fetches:
+        prior = previous_meta.get("sources", {}).get(source_keys[name], {})
+        fetch_status[name].update(cached=True, degraded=prior.get("degraded", True), ok=prior.get("ok", False))
 else:
     for name, cache_rel, cmd in fetches:
-        if is_cache_fresh(DATA / cache_rel):
+        if is_cache_fresh(DATA / cache_rel) and not previous_meta.get("sources", {}).get(source_keys[name], {}).get("degraded", False):
             ok(f"{name} 缓存有效 ({CACHE_FRESH_HOURS}h内), 跳过抓取")
             fetch_status[name]["ok"] = True
             fetch_status[name]["cached"] = True
@@ -179,21 +195,37 @@ else:
             fail(f"{name} 数据抓取失败 (exit={rc})")
             fetch_status[name]["error"] = out[:500]
             # 如果存在缓存文件，允许继续（降级模式）
-            if (DATA / cache_rel).exists():
-                warn(f"{name} 将使用缓存数据继续执行")
+            if (DATA / cache_rel).exists() or (APP / "app/src/data/ranking.json").exists():
+                warn(f"{name} 将保留已发布数据继续执行")
                 fetch_status[name]["cached"] = True
                 fetch_status[name]["degraded"] = True
             else:
                 fail(f"{name} 无缓存可用，管线终止")
                 sys.exit(2)
 
-# Process pipeline
+# A dead AA source must not age out a valid published model roster, or turn
+# known benchmark scores into nulls. Freeze that source only, refresh other
+# independent sources, and continue enforcing the existing quality gates.
+retain_roster = fetch_status["AA"]["degraded"] or not fetch_status["AA"]["ok"]
+if retain_roster:
+    warn("AA 降级：保留上次公开模型集合与原评分，不从过期原始缓存重建或按日期删除")
+    run("mkdir -p 4-final && cp ../app/src/data/ranking.json 4-final/ranking_all.json", cwd=str(DATA))
+    pipeline_scripts = []
+else:
+    pipeline_scripts = [("3-process", "python3.11 build_frontend_models.py")]
+
+# Keep the data of any failed secondary source, but only when using the
+# exact previous published roster. Never make an unsuccessful refresh look fresh.
+enrich_args = " --retain-roster" if retain_roster else ""
+if retain_roster and not fetch_status["OpenRouter"]["ok"]:
+    enrich_args += " --preserve-or"
+if retain_roster and not fetch_status["Arena"]["ok"]:
+    enrich_args += " --preserve-arena"
+if not DRY_RUN and not SKIP_FETCH and not any(v["ok"] for v in fetch_status.values()):
+    fail("所有数据源均未成功刷新，保留线上版本")
+    sys.exit(2)
+pipeline_scripts += [("3-process", "python3.11 enrich_models.py" + enrich_args), ("3-process", "python3.11 build_report.py")]
 pipeline_step = 0
-pipeline_scripts = [
-    ("3-process", "python3.11 build_frontend_models.py"),
-    ("3-process", "python3.11 enrich_models.py"),
-    ("3-process", "python3.11 build_report.py"),
-]
 
 for subdir, script in pipeline_scripts:
     pipeline_step += 1
@@ -205,6 +237,28 @@ for subdir, script in pipeline_scripts:
         print(out[-300:])
         sys.exit(2)
     ok(f"Step {pipeline_step} 完成")
+
+# A raw AA snapshot can look complete until release-date filtering and
+# deduplication. The active catalog must itself satisfy both scene gates.
+if not DRY_RUN and not retain_roster:
+    candidate = json.loads((DATA / "4-final/ranking.json").read_text())
+    companies = {key: {m["company"] for m in candidate if m.get("scores", {}).get(key) is not None}
+                 for key in ("coding", "agentic")}
+    if any(len(c) < 3 for c in companies.values()):
+        msg = "AA 活跃模型评分覆盖不足: " + ", ".join(f"{k}={len(v)} 家" for k, v in companies.items())
+        warn(msg + "；保留已发布评分与模型集合")
+        fetch_status["AA"].update(ok=False, cached=True, degraded=True, error=msg)
+        if not SKIP_FETCH and not any(v["ok"] for v in fetch_status.values()):
+            fail("没有可用的新数据源，保留线上版本")
+            sys.exit(2)
+        run("cp ../app/src/data/ranking.json 4-final/ranking_all.json", cwd=str(DATA))
+        args = " --retain-roster"
+        if not fetch_status["OpenRouter"]["ok"]:
+            args += " --preserve-or"
+        if not fetch_status["Arena"]["ok"]:
+            args += " --preserve-arena"
+        run("python3.11 enrich_models.py" + args, cwd=str(DATA / "3-process"))
+        run("python3.11 build_report.py", cwd=str(DATA / "3-process"))
 
 # ══════════════════════════════════════════════
 # Phase 3: 保存快照 + 生成变化摘要
@@ -296,6 +350,7 @@ def write_ranking_meta():
         meta = {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "version": "1.0",
+            "manual_price_verified_at": previous_meta.get("manual_price_verified_at"),
             # partial_update 只表示「真的降级」：抓取失败回退到旧缓存 (degraded=True)
             # 或该源完全没抓到 (ok=False)。
             # ⚠️ 不要并入裸 cached=True：--cache-hours 内主动跳过抓取是设计行为
@@ -335,6 +390,20 @@ def write_ranking_meta():
                 "open_weights": sum(1 for m in ranking if m.get("flags", {}).get("open_weights")),
             },
         }
+        for name, key in source_keys.items():
+            status = fetch_status[name]
+            old = previous_meta.get("sources", {}).get(key, {})
+            # A missing historical timestamp stays unknown; do not date stale data as today.
+            if status["ok"] and not status["cached"]:
+                source_date = datetime.now(timezone.utc).isoformat()
+                if name == "Arena":
+                    try:
+                        source_date = json.loads((DATA / "2-raw/arena_leaderboards.json").read_text())["date"]
+                    except (OSError, ValueError, KeyError):
+                        source_date = None
+            else:
+                source_date = old.get("data_as_of")
+            meta["sources"][key]["data_as_of"] = source_date
         with open(meta_path, "w", encoding="utf-8") as f:
             json.dump(meta, f, indent=2, ensure_ascii=False)
         ok(f"ranking-meta.json 已写入数据血缘元数据")
@@ -365,13 +434,14 @@ def update_i18n_dates():
     today_cn = f"{date.today().year}年{date.today().month}月{date.today().day}日"
     today_en = date.today().strftime("%b %-d, %Y")
     today_mmdd = date.today().strftime("%m-%d")
+    partial = any(not v["ok"] or v.get("degraded") for v in fetch_status.values())
 
     zh_path = APP / "app" / "src" / "messages" / "zh.json"
     en_path = APP / "app" / "src" / "messages" / "en.json"
 
     for path, updates in [
-        (zh_path, {"home.badge": f"{today_cn}最新数据", "home.statsUpdatedValue": today_mmdd}),
-        (en_path, {"home.badge": f"Updated {today_en}", "home.statsUpdatedValue": today_mmdd}),
+        (zh_path, {"home.badge": f"{today_cn}{'部分更新' if partial else '最新数据'}", "home.statsUpdatedValue": today_mmdd}),
+        (en_path, {"home.badge": f"{'Partial update' if partial else 'Updated'} {today_en}", "home.statsUpdatedValue": today_mmdd}),
     ]:
         try:
             with open(path, "r", encoding="utf-8") as f:

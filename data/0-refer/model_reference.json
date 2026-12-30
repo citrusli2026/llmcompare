@@ -506,10 +506,10 @@
       "note": "开源可自部署"
     },
     "Qwen3.7 Max": {
-      "input": 2.5,
-      "output": 10.0,
-      "condition": "≤32K",
-      "source": "bailian.console.aliyun.com (参考 Qwen3 Max 定价)"
+      "input": 12,
+      "output": 36,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · ≤1M",
+      "condition": "≤1M"
     },
     "Ring-2.6-1T": {
       "input": 0,
@@ -745,6 +745,58 @@
       "output": 28.0,
       "source": "OR (无国内官价, ¥按$×7折算)",
       "aa_only": true
+    },
+    "Qwen3.8 Max": {
+      "input": 12,
+      "output": 36,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · ≤1M",
+      "condition": "≤1M"
+    },
+    "Qwen4 Max": {
+      "input": 10,
+      "output": 30,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · ≤1M",
+      "condition": "≤1M"
+    },
+    "Kimi K3.1 Pro": {
+      "input": 13,
+      "output": 68,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验）"
+    },
+    "Kimi K2.7 Code": {
+      "input": 6.5,
+      "output": 27,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验）"
+    },
+    "DeepSeek V4.1 Flash 1017": {
+      "input": 2,
+      "output": 8,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1/¥4",
+      "condition": "忙时；闲时 ¥1/¥4"
+    },
+    "DeepSeek V4.1 Flash": {
+      "input": 2,
+      "output": 8,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1/¥4",
+      "condition": "忙时；闲时 ¥1/¥4"
+    },
+    "DeepSeek V4.1 Flash 1214": {
+      "input": 2,
+      "output": 8,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1/¥4",
+      "condition": "忙时；闲时 ¥1/¥4"
+    },
+    "DeepSeek V4 Pro 0813": {
+      "input": 9,
+      "output": 27,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 百炼快手万擎固定价",
+      "condition": "百炼快手万擎固定价"
+    },
+    "DeepSeek V4 Flash 0731": {
+      "input": 3,
+      "output": 9,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1.5/¥4.5",
+      "condition": "忙时；闲时 ¥1.5/¥4.5"
     }
   },
   "variant_groups": {

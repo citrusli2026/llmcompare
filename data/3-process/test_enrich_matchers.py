@@ -143,3 +143,10 @@ class TestMatchArenaEntries(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestOfficialArenaMatching(unittest.TestCase):
+    def test_effort_variant_not_wrong_generation(self):
+        from enrich_models import match_official_arena_entry
+        rows = [{"model": "Qwen3.8 Max (High)", "rank": 3}, {"model": "Qwen4 Max (High)", "rank": 1}, {"model": "Qwen3.8 Max 0902", "rank": 2}]
+        self.assertEqual(match_official_arena_entry("Qwen3.8 Max", rows)["rank"], 3)
+        self.assertIsNone(match_official_arena_entry("Qwen3.7 Max", rows))

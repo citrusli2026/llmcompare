@@ -102,6 +102,7 @@ export default function AboutPageClient() {
                     <p className="text-text-primary font-medium">Arena</p>
                   </div>
                   <p className="text-text-secondary">{t("about.arenaDesc")}</p>
+                  <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer" className="text-accent-violet underline">Arena Leaderboard Dataset · CC BY 4.0</a>
                 </div>
               </div>
             </section>
@@ -199,6 +200,7 @@ export default function AboutPageClient() {
               <div className="space-y-3">
                 {Object.entries(rankingMeta.sources).map(([key, source]) => {
                   const coverage = Math.round((source.coverage ?? 0) * 100);
+                  const dataAsOf = (source as { data_as_of?: string | null }).data_as_of;
                   const labels: Record<string, string> = {
                     artificial_analysis: "Artificial Analysis",
                     openrouter: "OpenRouter",
@@ -208,8 +210,9 @@ export default function AboutPageClient() {
                     <div key={key} className="rounded-lg bg-surface-hover p-3">
                       <div className="flex items-center justify-between mb-1.5">
                         <span className="text-sm font-medium text-text-primary">{labels[key] ?? key}</span>
-                        <span className="text-xs text-text-secondary">{coverage}%</span>
+                        <span className="text-xs text-text-secondary">{coverage}%{source.degraded ? ` · ${t("about.sourceStale")}` : ""}</span>
                       </div>
+                      <p className="mb-1 text-xs text-text-muted">{t("about.sourceAsOf")}: {dataAsOf ? dataAsOf.slice(0, 10) : t("about.sourceDateUnknown")}</p>
                       <div className="h-2 w-full rounded-full bg-surface-border overflow-hidden">
                         <div
                           className="h-full rounded-full bg-accent-cyan transition-all"

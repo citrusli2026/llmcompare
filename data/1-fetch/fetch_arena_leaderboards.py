@@ -37,6 +37,8 @@ import json
 import sys
 from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
+from urllib.parse import urlencode
+import math
 
 from fetch_utils import fetch_json, write_json, load_previous_raw
 
@@ -51,6 +53,68 @@ BASE_URL = (
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "2-raw"
 OUTPUT_PATH = OUTPUT_DIR / "arena_leaderboards.json"
 LEADERBOARDS = ["text", "code", "vision"]
+# Official CC-BY-4.0 dataset, latest overall snapshots. Code Arena is webdev.
+OFFICIAL_DATASET = "lmarena-ai/leaderboard-dataset"
+OFFICIAL_URL = "https://datasets-server.huggingface.co/rows"
+OFFICIAL_CONFIGS = {"text": "text_style_control", "code": "webdev", "vision": "vision_style_control"}
+OFFICIAL_MAX_AGE_DAYS = 7
+
+
+def fetch_official_board(config):
+    """Read and validate the entire latest split; never publish a first-page-only board."""
+    rows = []
+    expected = None
+    offset = 0
+    while expected is None or offset < expected:
+        params = urlencode({"dataset": OFFICIAL_DATASET, "config": config, "split": "latest", "offset": offset, "length": 100})
+        page = fetch_json(f"{OFFICIAL_URL}?{params}", timeout=20, retries=1)
+        if not isinstance(page, dict) or not isinstance(page.get("rows"), list):
+            return None
+        total = page.get("num_rows_total")
+        if not isinstance(total, int) or not 10 <= total <= 10000 or (expected is not None and total != expected):
+            return None
+        expected = total
+        items = page["rows"]
+        if not items or len(items) > min(100, expected - offset):
+            return None
+        if [i.get("row_idx") for i in items] != list(range(offset, offset + len(items))):
+            return None
+        rows.extend(item.get("row", {}) for item in items)
+        offset += len(items)
+    overall = [r for r in rows if r.get("category") == "overall"]
+    try:
+        dates = {date.fromisoformat(r["leaderboard_publish_date"]) for r in overall}
+        if len(dates) != 1:
+            return None
+        day = dates.pop()
+        if not 0 <= (datetime.now(timezone.utc).date() - day).days <= OFFICIAL_MAX_AGE_DAYS:
+            return None
+        entries = []
+        for r in overall:
+            rating = r["rating"]
+            votes = r["vote_count"]
+            rank = r["rank"]
+            if not isinstance(rating, (int, float)) or not math.isfinite(rating) or rating <= 0 or not isinstance(votes, int) or votes < 0 or not isinstance(rank, int) or rank <= 0 or not r["model_name"]:
+                return None
+            entries.append({"rank": rank, "model": r["model_name"], "vendor": r.get("organization", ""), "score": rating, "votes": votes})
+        if len(entries) < 10 or len({e["model"] for e in entries}) != len(entries):
+            return None
+        return day.isoformat(), sorted(entries, key=lambda e: e["rank"])
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
+def fetch_official_snapshot():
+    boards, dates = {}, {}
+    for lb, config in OFFICIAL_CONFIGS.items():
+        result = fetch_official_board(config)
+        if result is None:
+            print(f"[WARN] Invalid or unavailable official Arena {config} snapshot")
+            return None
+        dates[lb], boards[lb] = result
+        print(f"  {lb}: {len(boards[lb])} official models, {dates[lb]}")
+    return {"date": min(dates.values()), "board_dates": dates, "fetched_at": datetime.now(timezone.utc).isoformat(), "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "license": "CC-BY-4.0", "leaderboards": boards, "partial": False, "total_models": sum(map(len, boards.values()))}
+
 
 # 从 latest 开始最多回退几天找完整快照
 LOOKBACK_DAYS = 7
@@ -155,6 +219,13 @@ def main():
     print("=" * 60)
     print("Fetching Arena Leaderboard snapshots...")
 
+    official = fetch_official_snapshot()
+    if official is not None:
+        official["stale_days"] = snapshot_age_days(official)
+        write_json(OUTPUT_PATH, official)
+        print(f"[OK] Official Arena snapshot: {official['total_models']} entries ({official['date']})")
+        return
+    print("[WARN] Official snapshot unavailable; trying existing mirror/cache fallback")
     latest = get_latest_date()
     if latest:
         print(f"Latest announced snapshot date: {latest}")

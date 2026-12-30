@@ -189,5 +189,30 @@ class TestEnrichUsageTracking(unittest.TestCase):
         self.assertIn("DeepSeek V4 Pro", usage["cn_pricing"])
 
 
+
+class TestRetainPublishedRoster(unittest.TestCase):
+    def test_degraded_refresh_preserves_old_scores_and_independent_fields(self):
+        from unittest.mock import patch
+        model = make_model("Qwen3.8 Max", company="Alibaba")
+        model["scores"] = {"intelligence": 50, "coding": 63, "agentic": 80}
+        model["meta"]["release_date"] = "2020-01-01"
+        model["openrouter_weekly_tokens"] = 123
+        model["openrouter_pricing"] = {"prompt": 3, "completion": 8}
+        model["arena_rankings"] = {"text": {"rank": 5, "score": 1200, "votes": 100}}
+        model["arena_votes"] = 100
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "4-final").mkdir()
+            (root / "0-refer").mkdir()
+            (root / "4-final/ranking_all.json").write_text(json.dumps([model]))
+            (root / "0-refer/model_reference.json").write_text(json.dumps({"cn_pricing": {"Qwen3.8 Max": {"input": 12, "output": 36, "source": "official"}}}))
+            with patch.object(E, "PROJECT_ROOT", root), patch.object(E.sys, "argv", ["enrich_models.py", "--retain-roster", "--preserve-or", "--preserve-arena"]):
+                E.main()
+            refreshed = json.loads((root / "4-final/ranking.json").read_text())
+        self.assertEqual(len(refreshed), 1)
+        for key in ("id", "scores", "openrouter_weekly_tokens", "openrouter_pricing", "arena_rankings", "arena_votes"):
+            self.assertEqual(refreshed[0][key], model[key])
+        self.assertEqual(refreshed[0]["cn_pricing"]["input"], 12)
+
 if __name__ == "__main__":
     unittest.main()

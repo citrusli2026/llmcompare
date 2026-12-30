@@ -43,14 +43,13 @@ describe("pickTopN", () => {
 });
 
 describe("真实数据冒烟（ranking.json）", () => {
-  it("编程 / Agent 场景按分数降序且同公司不重复", () => {
+  it.each(["coding", "agentic"] as const)("%s 场景按分数降序且同公司不重复", (field) => {
     const models = getAllModels();
-    for (const score of [(m: (typeof models)[0]) => m.raw.coding, (m: (typeof models)[0]) => m.raw.agentic] as const) {
-      const top = pickTopN(rankByScore(models, score), 4);
-      expect(top.length).toBeGreaterThanOrEqual(3);
-      expect(new Set(top.map((m) => m.company)).size).toBe(top.length);
-      const scores = top.map((m) => score(m)!);
-      expect([...scores].sort((a, b) => b - a)).toEqual(scores);
-    }
+    const score = (m: (typeof models)[0]) => m.raw[field];
+    const top = pickTopN(rankByScore(models, score), 4);
+    expect(top.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(top.map((m) => m.company)).size).toBe(top.length);
+    const scores = top.map((m) => score(m)!);
+    expect([...scores].sort((a, b) => b - a)).toEqual(scores);
   });
 });

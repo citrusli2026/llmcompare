@@ -53,7 +53,7 @@ RSC_HEADERS = [
     "-H", "RSC: 1",
     "-H", "User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
 ]
-CURL_TIMEOUT = 120  # 秒
+CURL_TIMEOUT = 25  # 每个备用 URL 有界；管线整体有 300 秒上限
 
 
 # ── 上游字段别名表 ────────────────────────────────────
@@ -491,7 +491,7 @@ def parse_models(content: str) -> List[dict]:
 
 # ── RSC 下载 ──────────────────────────────────────────
 
-def fetch_rsc(url: str, output_path: str, retries: int = 3, backoff: float = 2.0) -> bool:
+def fetch_rsc(url: str, output_path: str, retries: int = 1, backoff: float = 2.0) -> bool:
     """下载 RSC 载荷，支持指数退避重试"""
     cmd = [
         "curl", "-sL", "--max-time", str(CURL_TIMEOUT),
@@ -567,8 +567,10 @@ def main():
         coding_n = sum(1 for m in models if m.get('coding_index') is not None)
         agentic_n = sum(1 for m in models if m.get('agentic_index') is not None)
         print(f"  指数覆盖率: coding={coding_n}/{len(models)}, agentic={agentic_n}/{len(models)}")
-        if coding_n == 0 and agentic_n == 0:
-            print("  ❌ coding_index 与 agentic_index 全量缺失 —— 疑似 AA 字段改名/下线")
+        coding_companies = {m.get('company') for m in models if m.get('coding_index') is not None and m.get('company')}
+        agentic_companies = {m.get('company') for m in models if m.get('agentic_index') is not None and m.get('company')}
+        if min(len(coding_companies), len(agentic_companies)) < 3:
+            print(f"  ❌ 编程/Agent 评分覆盖不足：coding={len(coding_companies)} 厂商，agentic={len(agentic_companies)} 厂商；各需至少3家")
             print("     请检查上方「上游字段漂移」提示，更新 AA_FIELD_ALIASES 或估算来源")
             if os.path.exists(all_path) and os.path.getsize(all_path) > 0:
                 print(f"  ⚠️ 降级使用缓存数据: {all_path}")

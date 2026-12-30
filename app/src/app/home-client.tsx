@@ -8,6 +8,7 @@ import { SceneSelector } from "@/components/scene-selector";
 import { ChangesCard } from "@/components/changes-card";
 import { useTranslation } from "@/lib/i18n";
 import metadataData from "@/data/metadata.json";
+import rankingMeta from "@/data/ranking-meta.json";
 
 function formatDate(iso: string, locale: string) {
   // 按当前语言格式化: EN 用户不应看到中文日期格式
@@ -51,6 +52,12 @@ export default function HomeClient() {
           <p className="mt-3 text-sm sm:text-base md:text-lg text-text-secondary max-w-2xl mx-auto">
             {t("home.heroDesc")}
           </p>
+
+          {rankingMeta.partial_update && (
+            <Link href="/about" className="mt-3 inline-block text-xs text-text-secondary underline">
+              {t("home.partialDataNotice")}
+            </Link>
+          )}
 
           {/* Primary CTA — Start Selection */}
           <div className="mt-6 flex justify-center">

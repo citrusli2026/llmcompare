@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import json
+import copy
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -279,6 +280,24 @@ def match_arena_entries(model_name: str, arena_models: list[dict], mapping: dict
     return min(matches, key=lambda e: e.get("rank", 9999))
 
 
+def match_official_arena_entry(model_name, entries, mapping=None, variant_map=None):
+    """Exact model/snapshot identity or explicit existing aliases only.
+
+    Official Arena publishes measured reasoning-effort variants; for a model
+    family already aggregated by this site, select the best of its exact variants.
+    Never remove release dates or match a substring of another model's name.
+    """
+    def norm(name):
+        return re.sub(r"[^a-z0-9]+", "", name.lower())
+    def effort_base(name):
+        return re.sub(r"\s*\((?:max|xhigh|high|medium|low|minimal|thinking|non-thinking)\)\s*$", "", name, flags=re.I)
+    parent = (variant_map or {}).get(model_name, model_name)
+    aliases = [model_name, parent, *((mapping or {}).get(model_name, [])), *((mapping or {}).get(parent, []))]
+    keys = {norm(effort_base(a)) for a in aliases if a}
+    matched = [e for e in entries if norm(effort_base(e.get("model", ""))) in keys]
+    return min(matched, key=lambda e: e["rank"], default=None)
+
+
 def match_arena_votes(model_name: str, votes_map: dict[str, int], variant_map: dict[str, str] | None = None) -> int | None:
     """Match model name to Arena votes map. Returns votes or None.
     
@@ -380,6 +399,7 @@ def enrich(
     or_tools: dict[str, bool] | None = None,
     or_max_completion: dict[str, int] | None = None,
     usage: dict[str, set] | None = None,
+    official_arena: bool = False,
 ) -> tuple[int, int, int]:
     """Inject vendor_links + cn_pricing + license + OR data + Arena data + Arena votes, then update flags.
 
@@ -513,10 +533,13 @@ def enrich(
         # Load variant aggregation map: variant -> parent model name
         variant_map = ref.get("arena_variant_map", {})
         for lb_name, lb_models in arena_data.items():
-            entry = match_arena_entries(
-                name, lb_models, arena_mapping, variant_map,
-                usage["arena_mapping"] if usage is not None else None,
-            )
+            if official_arena:
+                entry = match_official_arena_entry(name, lb_models, arena_mapping, variant_map)
+            else:
+                entry = match_arena_entries(
+                    name, lb_models, arena_mapping, variant_map,
+                    usage["arena_mapping"] if usage is not None else None,
+                )
             if entry:
                 m["arena_rankings"][lb_name] = {
                     "rank": entry["rank"],
@@ -526,7 +549,8 @@ def enrich(
                 arena_matched[lb_name] += 1
 
         # Inject Arena votes (popularity indicator, replaces OR weekly tokens)
-        m["arena_votes"] = match_arena_votes(name, arena_votes, variant_map)
+        m["arena_votes"] = (max((v.get("votes") or 0 for v in m["arena_rankings"].values()), default=None)
+                            if official_arena else match_arena_votes(name, arena_votes, variant_map))
 
         # Calculate data completeness percentage
         m["data_completeness_pct"] = _calculate_completeness(m)
@@ -735,7 +759,9 @@ def main():
     or_tokens, or_pricing, or_modalities, or_tools, or_max_completion = load_or_data(PROJECT_ROOT / "2-raw" / "or_models_full.json")
 
     # Load Arena leaderboard data
-    arena_data, arena_votes = load_arena_data(PROJECT_ROOT / "2-raw" / "arena_leaderboards.json")
+    arena_path = PROJECT_ROOT / "2-raw" / "arena_leaderboards.json"
+    arena_data, arena_votes = load_arena_data(arena_path)
+    official_arena = arena_path.exists() and json.loads(arena_path.read_text()).get("source") == "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
 
     # Load Arena name mapping
     arena_map_path = PROJECT_ROOT / "0-refer" / "arena_name_mapping.json"
@@ -780,13 +806,31 @@ def main():
     # Replace with cleaned maps so enrich() sees aligned names
     ref["cn_pricing"] = cn_pricing_clean
 
+    # A degraded AA snapshot freezes the last published roster. Preserve the
+    # fields of failed secondary sources only within that exact same roster.
+    retain_roster = "--retain-roster" in sys.argv
+    previous = {m["id"]: copy.deepcopy(m) for m in models} if retain_roster else {}
     # Enrich + update flags (single pass)
     usage: dict[str, set] = {"vendor_links": set(), "cn_pricing": set(), "license": set(), "arena_mapping": set()}
     enriched_count, flag_updates, arena_total = enrich(
         models, ref, or_tokens, or_pricing, arena_data, arena_votes, or_modalities,
-        or_tools, or_max_completion, usage,
+        or_tools, or_max_completion, usage, official_arena=official_arena,
     )
 
+    if retain_roster:
+        for m in models:
+            old = previous[m["id"]]
+            if "--preserve-or" in sys.argv:
+                for key in ("openrouter_weekly_tokens", "openrouter_pricing"):
+                    m[key] = old.get(key)
+                for key in ("modalities", "max_output_tokens"):
+                    m.setdefault("meta", {})[key] = old.get("meta", {}).get(key)
+                for key in ("image_input", "tools_calling"):
+                    m["flags"][key] = old.get("flags", {}).get(key)
+            if "--preserve-arena" in sys.argv:
+                for key in ("arena_rankings", "arena_votes"):
+                    m[key] = old.get(key)
+            m["data_completeness_pct"] = _calculate_completeness(m)
     # Save full
     save(ranking_path, models)
     print(f"[OK] Enriched {enriched_count}/{len(models)} models, updated {flag_updates} data_complete → ranking_all.json")
@@ -796,13 +840,15 @@ def main():
 
     # Date filter
     today = datetime.now(timezone(timedelta(hours=8)))  # CST, 与 build_report.py 对齐
-    active, stale = filter_by_date(models, max_age, today)
-    
-    # Variant deduplication: keep only highest-intelligence per sub-group
-    active = deduplicate_variants(active)
+    if retain_roster:
+        active, stale = models, []
+    else:
+        active, stale = filter_by_date(models, max_age, today)
+        # Variant deduplication: keep only highest-intelligence per sub-group
+        active = deduplicate_variants(active)
     
     save(active_path, active)
-    print(f"[OK] Date filter (≤{max_age}天): {len(active)} active → ranking.json")
+    print(f"[OK] {'保留已发布模型集合 (AA 降级)' if retain_roster else f'Date filter (≤{max_age}天)'}: {len(active)} active → ranking.json")
 
     if stale:
         print(f"     移除了 {len(stale)} 个旧模型:")
