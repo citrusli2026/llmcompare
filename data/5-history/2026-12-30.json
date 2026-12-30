@@ -11,7 +11,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 65.71585164834686,
+      "median_tps": 68.69767698957777,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -46,7 +46,7 @@
       "has_speed": true,
       "has_pricing": true,
       "data_complete": false,
-      "tools_calling": null
+      "tools_calling": true
     },
     "meta": {
       "context_window": 1000000,
@@ -55,8 +55,19 @@
       "release_date": "2026-10-28",
       "knowledge_cutoff": null,
       "omniscience": 53.5,
-      "modalities": null,
-      "max_output_tokens": null
+      "modalities": {
+        "input": [
+          "audio",
+          "file",
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "max_output_tokens": 943718
     },
     "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
     "vendor_links": {
@@ -64,11 +75,14 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": null,
-    "openrouter_pricing": null,
+    "openrouter_weekly_tokens": 441598955236,
+    "openrouter_pricing": {
+      "prompt": 4.0,
+      "completion": 20.0
+    },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 48.9
+    "data_completeness_pct": 54.9
   },
   {
     "id": "claude-opus-5-5",
@@ -82,7 +96,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 115.59439823242315,
+      "median_tps": 114.12942078571227,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -144,7 +158,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 6592288747998,
+    "openrouter_weekly_tokens": 4206658364144,
     "openrouter_pricing": {
       "prompt": 4.0,
       "completion": 20.0
@@ -176,7 +190,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 41.217467726487364,
+      "median_tps": 40.31753800753558,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -238,14 +252,14 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 224973375178,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 10.0,
       "completion": 50.0
     },
     "arena_rankings": {},
     "arena_votes": 5057,
-    "data_completeness_pct": 66.2
+    "data_completeness_pct": 63.9
   },
   {
     "id": "gpt-6-1-sol",
@@ -259,7 +273,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 52.08159307586595,
+      "median_tps": 56.2910708112577,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -321,7 +335,7 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 3755208360141,
+    "openrouter_weekly_tokens": 791085267821,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -342,7 +356,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 151.0927944744075,
+      "median_tps": 153.6029182966179,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -404,7 +418,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 2355512682341,
+    "openrouter_weekly_tokens": 1572407257648,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -425,7 +439,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 72.58153363107657,
+      "median_tps": 74.29513172321937,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -487,7 +501,7 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 973898240468,
+    "openrouter_weekly_tokens": 769893411313,
     "openrouter_pricing": {
       "prompt": 1.0,
       "completion": 5.0
@@ -508,7 +522,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 69.90720628075546,
+      "median_tps": 70.07400017042815,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -572,14 +586,14 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 1205338002935,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
-      "prompt": 2.0,
-      "completion": 10.0
+      "prompt": 4.0,
+      "completion": 20.0
     },
     "arena_rankings": {},
     "arena_votes": 4932,
-    "data_completeness_pct": 54.9
+    "data_completeness_pct": 52.6
   },
   {
     "id": "muse-wonder-full",
@@ -677,7 +691,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 88.20775583976963,
+      "median_tps": 87.12238620238372,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -739,14 +753,14 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": null,
+    "openrouter_weekly_tokens": 388120469419,
     "openrouter_pricing": {
       "prompt": 10.0,
       "completion": 50.0
     },
     "arena_rankings": {},
     "arena_votes": 11800,
-    "data_completeness_pct": 60.2
+    "data_completeness_pct": 62.4
   },
   {
     "id": "kimi-k3-1-pro",
@@ -760,7 +774,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 33.304338332644214,
+      "median_tps": 32.39008846249641,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -784,7 +798,7 @@
       "input": 2,
       "output": 10,
       "blended": 4.0,
-      "display": "$2/$10 (USD/百万token)"
+      "display": "¥13/¥68"
     },
     "flags": {
       "frontier": true,
@@ -822,15 +836,19 @@
       "console": "https://platform.moonshot.cn"
     },
     "license": "MIT",
-    "cn_pricing": null,
-    "openrouter_weekly_tokens": 3527021603486,
+    "cn_pricing": {
+      "input": 13,
+      "output": 68,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验）"
+    },
+    "openrouter_weekly_tokens": 5824153088734,
     "openrouter_pricing": {
-      "prompt": 2.0,
-      "completion": 10.0
+      "prompt": 0.3,
+      "completion": 8.0
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 58.6
+    "data_completeness_pct": 66.2
   },
   {
     "id": "claude-opus-5",
@@ -844,7 +862,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 67.4369993337164,
+      "median_tps": 66.63949715215942,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -906,7 +924,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 67353121877,
+    "openrouter_weekly_tokens": 4206658364144,
     "openrouter_pricing": {
       "prompt": 5.0,
       "completion": 25.0
@@ -938,7 +956,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 111.72344215831238,
+      "median_tps": 118.24308217303997,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1021,7 +1039,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 130.6015095784778,
+      "median_tps": 126.80378703402131,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1105,7 +1123,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 126.64635168957118,
+      "median_tps": 120.40912402433412,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1199,7 +1217,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 234.50112976478658,
+      "median_tps": 232.85087446533134,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1261,7 +1279,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 2656833663188,
+    "openrouter_weekly_tokens": 2750168459845,
     "openrouter_pricing": {
       "prompt": 0.1,
       "completion": 0.5
@@ -1282,7 +1300,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 72.83716698282949,
+      "median_tps": 68.72055248634548,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1344,14 +1362,14 @@
       "console": "https://console.x.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": null,
+    "openrouter_weekly_tokens": 59974329979,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 6.0
     },
     "arena_rankings": {},
     "arena_votes": 3734,
-    "data_completeness_pct": 52.6
+    "data_completeness_pct": 54.9
   },
   {
     "id": "tencent-hy4",
@@ -1427,7 +1445,7 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 7054859545805,
+    "openrouter_weekly_tokens": 108532782124,
     "openrouter_pricing": {
       "prompt": 0.42,
       "completion": 1.25
@@ -1448,7 +1466,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 47.342140523348796,
+      "median_tps": 46.59404302670713,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1472,7 +1490,7 @@
       "input": 2,
       "output": 6,
       "blended": 3.0,
-      "display": "$2/$6 (USD/百万token)"
+      "display": "¥12/¥36 (≤1M)"
     },
     "flags": {
       "frontier": false,
@@ -1510,7 +1528,11 @@
       "console": "https://bailian.aliyun.com"
     },
     "license": null,
-    "cn_pricing": null,
+    "cn_pricing": {
+      "input": 12,
+      "output": 36,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · ≤1M"
+    },
     "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 2.0,
@@ -1529,7 +1551,7 @@
       }
     },
     "arena_votes": 10040,
-    "data_completeness_pct": 67.7
+    "data_completeness_pct": 75.2
   },
   {
     "id": "deepseek-v4-1-flash-1017",
@@ -1543,7 +1565,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 161.18511456074341,
+      "median_tps": 152.59019324363538,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1567,7 +1589,7 @@
       "input": 0.3,
       "output": 1.2,
       "blended": 0.525,
-      "display": "$0.3/$1.2 (USD/百万token)"
+      "display": "¥2/¥8 (忙时；闲时 ¥1/¥4)"
     },
     "flags": {
       "frontier": false,
@@ -1596,7 +1618,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 393216
+      "max_output_tokens": 943718
     },
     "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
     "vendor_links": {
@@ -1604,15 +1626,19 @@
       "console": "https://platform.deepseek.com"
     },
     "license": "DeepSeek License",
-    "cn_pricing": null,
-    "openrouter_weekly_tokens": 56150913689656,
+    "cn_pricing": {
+      "input": 2,
+      "output": 8,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1/¥4"
+    },
+    "openrouter_weekly_tokens": 26876817166186,
     "openrouter_pricing": {
-      "prompt": 0.15,
-      "completion": 0.6
+      "prompt": 0.04,
+      "completion": 0.3
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 58.6
+    "data_completeness_pct": 66.2
   },
   {
     "id": "gpt-5-6-terra",
@@ -1626,7 +1652,7 @@
       "agentic": 86.3
     },
     "speed": {
-      "median_tps": 101.8352023851341,
+      "median_tps": 104.91832774768427,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1709,7 +1735,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 63.9947057675868,
+      "median_tps": 67.69882288511366,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1770,10 +1796,10 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 3627573983181,
+    "openrouter_weekly_tokens": 342832723220,
     "openrouter_pricing": {
-      "prompt": 0.07,
-      "completion": 1.4
+      "prompt": 0.08,
+      "completion": 1.55
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -1791,7 +1817,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 73.0176611020385,
+      "median_tps": 73.1804529122776,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1874,7 +1900,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 113.45436079393859,
+      "median_tps": 111.2146805931648,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -1938,7 +1964,7 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 1555079963196,
+    "openrouter_weekly_tokens": 1346462585658,
     "openrouter_pricing": {
       "prompt": 0.83,
       "completion": 4.12
@@ -1959,7 +1985,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 159.32671896242104,
+      "median_tps": 160.89220573488274,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2006,24 +2032,23 @@
       "modalities": {
         "input": [
           "text",
-          "image",
-          "audio"
+          "image"
         ],
         "output": [
           "text"
         ]
       },
-      "max_output_tokens": 471859
+      "max_output_tokens": 40960
     },
     "url": "https://artificialanalysis.ai/models/inkling-2-small",
     "vendor_links": {
       "homepage": "https://thinkingmachines.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": 156032545465,
+    "openrouter_weekly_tokens": 380484669896,
     "openrouter_pricing": {
-      "prompt": 1.0,
-      "completion": 4.05
+      "prompt": 0.19,
+      "completion": 1.5
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -2041,7 +2066,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 47.07603060348524,
+      "median_tps": 48.26704313491364,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2105,7 +2130,7 @@
     },
     "license": "XiaomiMiMo License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 1137751234426,
+    "openrouter_weekly_tokens": 669525691907,
     "openrouter_pricing": {
       "prompt": 0.43,
       "completion": 0.87
@@ -2194,8 +2219,8 @@
     "cn_pricing": null,
     "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
-      "prompt": 0.04,
-      "completion": 0.14
+      "prompt": 0.4,
+      "completion": 1.2
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -2213,7 +2238,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 133.98582241278746,
+      "median_tps": 157.6874410190541,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2276,10 +2301,10 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 5672435132628,
+    "openrouter_weekly_tokens": 2500107144550,
     "openrouter_pricing": {
-      "prompt": 0.07,
-      "completion": 0.3
+      "prompt": 0.15,
+      "completion": 0.6
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -2297,7 +2322,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 132.18346885358685,
+      "median_tps": 138.81904470589748,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2351,7 +2376,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 64000
+      "max_output_tokens": 943718
     },
     "url": "https://artificialanalysis.ai/models/step-5",
     "vendor_links": {
@@ -2360,14 +2385,14 @@
     },
     "license": "StepFun License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 6827550544217,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 1.0,
       "completion": 2.7
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 58.6
+    "data_completeness_pct": 56.4
   },
   {
     "id": "glm-5-3-flash",
@@ -2381,7 +2406,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 56.647442503845895,
+      "median_tps": 52.821123264665054,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2435,7 +2460,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 943717
+      "max_output_tokens": 943718
     },
     "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
     "vendor_links": {
@@ -2444,10 +2469,10 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 14058759358130,
+    "openrouter_weekly_tokens": 6504059570337,
     "openrouter_pricing": {
-      "prompt": 0.15,
-      "completion": 0.5
+      "prompt": 0.07,
+      "completion": 0.25
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -2465,7 +2490,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 34.30692507668483,
+      "median_tps": 36.28856415760126,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2529,7 +2554,7 @@
     },
     "license": "XiaomiMiMo License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 2393147397412,
+    "openrouter_weekly_tokens": 1519467304595,
     "openrouter_pricing": {
       "prompt": 0.14,
       "completion": 0.28
@@ -2556,7 +2581,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 97.08705689911118,
+      "median_tps": 110.80856018900249,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2638,7 +2663,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 98.5170769370788,
+      "median_tps": 112.2034784082529,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2720,7 +2745,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 163.59929008287756,
+      "median_tps": 186.84071922847977,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2815,7 +2840,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 68.6101518895834,
+      "median_tps": 68.28322187430545,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2839,7 +2864,7 @@
       "input": 1.32,
       "output": 3.96,
       "blended": 1.98,
-      "display": "$1.32/$3.96 (USD/百万token)"
+      "display": "¥9/¥27 (百炼快手万擎固定价)"
     },
     "flags": {
       "frontier": false,
@@ -2867,7 +2892,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 943718
+      "max_output_tokens": 393216
     },
     "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
     "vendor_links": {
@@ -2875,15 +2900,19 @@
       "console": "https://platform.deepseek.com"
     },
     "license": "DeepSeek License",
-    "cn_pricing": null,
-    "openrouter_weekly_tokens": 782374736322,
+    "cn_pricing": {
+      "input": 9,
+      "output": 27,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 百炼快手万擎固定价"
+    },
+    "openrouter_weekly_tokens": 611965158971,
     "openrouter_pricing": {
-      "prompt": 0.11,
-      "completion": 4.44
+      "prompt": 1.32,
+      "completion": 3.96
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "data_completeness_pct": 73.7
   },
   {
     "id": "minimax-m3",
@@ -2897,7 +2926,7 @@
       "agentic": 88.9
     },
     "speed": {
-      "median_tps": 118.21844678329283,
+      "median_tps": 126.97136979138305,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -2964,7 +2993,7 @@
       "output": 16.8,
       "source": "platform.minimaxi.com"
     },
-    "openrouter_weekly_tokens": 670001391674,
+    "openrouter_weekly_tokens": 691087152629,
     "openrouter_pricing": {
       "prompt": 0.3,
       "completion": 1.2
@@ -2985,7 +3014,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 228.1709498375417,
+      "median_tps": 206.655391013495,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3053,7 +3082,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 226.25582678829213,
+      "median_tps": 243.97873558469016,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3121,7 +3150,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 36.048948584486766,
+      "median_tps": 34.25980690583746,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3188,14 +3217,14 @@
       "output": 100.0,
       "source": "platform.kimi.com"
     },
-    "openrouter_weekly_tokens": 2068131372561,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 0.19,
-      "completion": 16.0
+      "completion": 15.9
     },
     "arena_rankings": {},
     "arena_votes": 28280,
-    "data_completeness_pct": 73.7
+    "data_completeness_pct": 71.4
   },
   {
     "id": "inkling-small",
@@ -3209,7 +3238,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 105.3960901357629,
+      "median_tps": 85.95913066245039,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3270,10 +3299,10 @@
       "homepage": "https://thinkingmachines.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": 156032545465,
+    "openrouter_weekly_tokens": 380484669896,
     "openrouter_pricing": {
-      "prompt": 0.45,
-      "completion": 1.2
+      "prompt": 0.36,
+      "completion": 0.96
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -3291,7 +3320,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 107.07566403338654,
+      "median_tps": 105.10963665660337,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3345,21 +3374,21 @@
           "text"
         ]
       },
-      "max_output_tokens": 471859
+      "max_output_tokens": 262144
     },
     "url": "https://artificialanalysis.ai/models/inkling",
     "vendor_links": {
       "homepage": "https://thinkingmachines.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": 156032545465,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
-      "prompt": 1.0,
-      "completion": 4.05
+      "prompt": 1.2,
+      "completion": 5.0
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "data_completeness_pct": 63.9
   },
   {
     "id": "nemotron-3-ultra",
@@ -3373,7 +3402,7 @@
       "agentic": 83.3
     },
     "speed": {
-      "median_tps": 152.14988061016598,
+      "median_tps": 165.8643503112775,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3425,7 +3454,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 182520
+      "max_output_tokens": 235929
     },
     "url": "https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b",
     "vendor_links": {
@@ -3433,10 +3462,10 @@
       "console": "https://build.nvidia.com"
     },
     "license": "NVIDIA Open License",
-    "openrouter_weekly_tokens": 2908534040434,
+    "openrouter_weekly_tokens": 283448167369,
     "openrouter_pricing": {
-      "prompt": 0.6,
-      "completion": 2.4
+      "prompt": 0.3,
+      "completion": 1.2
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -3524,7 +3553,7 @@
       "agentic": 80.7
     },
     "speed": {
-      "median_tps": 184.7089841601135,
+      "median_tps": 192.77926001399064,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3606,7 +3635,7 @@
       "agentic": 95.3
     },
     "speed": {
-      "median_tps": 190.51568550320152,
+      "median_tps": 187.41939734008324,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3691,7 +3720,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 170.24446118040018,
+      "median_tps": 183.55226850168296,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3785,7 +3814,7 @@
       "agentic": 76.0
     },
     "speed": {
-      "median_tps": 84.12601360991796,
+      "median_tps": 89.09480532552196,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3847,14 +3876,14 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 140303751450,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
-      "prompt": 4.0,
-      "completion": 20.0
+      "prompt": 5.5,
+      "completion": 33.0
     },
     "arena_rankings": {},
     "arena_votes": 36656,
-    "data_completeness_pct": 62.4
+    "data_completeness_pct": 60.2
   },
   {
     "id": "grok-build-0-1-0616",
@@ -3868,7 +3897,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 113.61652848982754,
+      "median_tps": 130.94983929800696,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -3903,7 +3932,7 @@
       "has_speed": true,
       "has_pricing": true,
       "data_complete": false,
-      "tools_calling": true
+      "tools_calling": null
     },
     "meta": {
       "context_window": 256000,
@@ -3912,17 +3941,8 @@
       "release_date": "2026-06-16",
       "knowledge_cutoff": null,
       "omniscience": null,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "file"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "max_output_tokens": 230400
+      "modalities": null,
+      "max_output_tokens": null
     },
     "url": "https://artificialanalysis.ai/models/grok-build-0-1-06-16",
     "vendor_links": {
@@ -3931,13 +3951,10 @@
     },
     "license": null,
     "openrouter_weekly_tokens": null,
-    "openrouter_pricing": {
-      "prompt": 1.0,
-      "completion": 2.0
-    },
+    "openrouter_pricing": null,
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 52.6
+    "data_completeness_pct": 48.9
   },
   {
     "id": "claude-sonnet-5",
@@ -3951,7 +3968,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 100.67946138170116,
+      "median_tps": 105.15669815863767,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4013,7 +4030,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 476933505838,
+    "openrouter_weekly_tokens": 1572407257648,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -4069,7 +4086,7 @@
       "has_speed": false,
       "has_pricing": false,
       "data_complete": false,
-      "tools_calling": true
+      "tools_calling": null
     },
     "meta": {
       "context_window": 262000,
@@ -4078,16 +4095,8 @@
       "release_date": "2026-06-02",
       "knowledge_cutoff": null,
       "omniscience": null,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "max_output_tokens": 235929
+      "modalities": null,
+      "max_output_tokens": null
     },
     "url": "https://artificialanalysis.ai/models/nex-n2-pro",
     "vendor_links": {
@@ -4095,13 +4104,10 @@
     },
     "license": "Apache 2.0",
     "openrouter_weekly_tokens": null,
-    "openrouter_pricing": {
-      "prompt": 0.07,
-      "completion": 0.25
-    },
+    "openrouter_pricing": null,
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 41.4
+    "data_completeness_pct": 37.6
   },
   {
     "id": "jt-4-1-flash-236b-a21b",
@@ -4186,7 +4192,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 55.16112191455454,
+      "median_tps": 54.15352610096378,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4221,7 +4227,7 @@
       "has_speed": true,
       "has_pricing": true,
       "data_complete": false,
-      "tools_calling": true
+      "tools_calling": null
     },
     "meta": {
       "context_window": 1000000,
@@ -4230,15 +4236,8 @@
       "release_date": "2026-06-29",
       "knowledge_cutoff": null,
       "omniscience": null,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "max_output_tokens": 262144
+      "modalities": null,
+      "max_output_tokens": null
     },
     "url": "https://artificialanalysis.ai/models/longcat-2-0",
     "vendor_links": {
@@ -4247,13 +4246,10 @@
     "license": "MIT",
     "cn_pricing": null,
     "openrouter_weekly_tokens": null,
-    "openrouter_pricing": {
-      "prompt": 0.3,
-      "completion": 1.2
-    },
+    "openrouter_pricing": null,
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 56.4
+    "data_completeness_pct": 52.6
   },
   {
     "id": "qwen3-7-max",
@@ -4267,7 +4263,7 @@
       "agentic": 94.7
     },
     "speed": {
-      "median_tps": 164.44208837764404,
+      "median_tps": 161.79683831867652,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4291,7 +4287,7 @@
       "input": 2.5,
       "output": 7.5,
       "blended": 3.75,
-      "display": "¥2.5/¥10.0 (≤32K)"
+      "display": "¥12/¥36 (≤1M)"
     },
     "flags": {
       "frontier": false,
@@ -4328,9 +4324,9 @@
     },
     "license": null,
     "cn_pricing": {
-      "input": 2.5,
-      "output": 10.0,
-      "source": "bailian.console.aliyun.com (参考 Qwen3 Max 定价)"
+      "input": 12,
+      "output": 36,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · ≤1M"
     },
     "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
@@ -4353,7 +4349,7 @@
       "agentic": 98.5
     },
     "speed": {
-      "median_tps": 118.37485441975981,
+      "median_tps": 140.18859366904616,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4420,14 +4416,14 @@
       "output": 8,
       "source": "OR (无国内官价, ¥按$×7折算)"
     },
-    "openrouter_weekly_tokens": 307338238017,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 0.2,
       "completion": 1.15
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 73.7
+    "data_completeness_pct": 71.4
   },
   {
     "id": "deepseek-v4-1-flash",
@@ -4441,7 +4437,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 220.67353513717177,
+      "median_tps": 225.3214481317934,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4465,7 +4461,7 @@
       "input": 0.3,
       "output": 1.2,
       "blended": 0.525,
-      "display": "$0.3/$1.2 (USD/百万token)"
+      "display": "¥2/¥8 (忙时；闲时 ¥1/¥4)"
     },
     "flags": {
       "frontier": false,
@@ -4502,15 +4498,19 @@
       "console": "https://platform.deepseek.com"
     },
     "license": "DeepSeek License",
-    "cn_pricing": null,
-    "openrouter_weekly_tokens": 17237591846486,
+    "cn_pricing": {
+      "input": 2,
+      "output": 8,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1/¥4"
+    },
+    "openrouter_weekly_tokens": 9557069753588,
     "openrouter_pricing": {
       "prompt": 0.05,
-      "completion": 0.57
+      "completion": 0.24
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 51.1
+    "data_completeness_pct": 58.6
   },
   {
     "id": "deepseek-v4-flash-vision",
@@ -4524,7 +4524,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 158.74278963917388,
+      "median_tps": 150.4792712298338,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4586,10 +4586,10 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 17237591846486,
+    "openrouter_weekly_tokens": 9557069753588,
     "openrouter_pricing": {
       "prompt": 0.05,
-      "completion": 0.57
+      "completion": 0.24
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -4607,7 +4607,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 188.32673685154342,
+      "median_tps": 186.87780859631093,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4692,7 +4692,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 71.13637288808944,
+      "median_tps": 75.12444366584367,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4911,7 +4911,7 @@
       "agentic": 90.1
     },
     "speed": {
-      "median_tps": 48.661277093661965,
+      "median_tps": 53.8068955038776,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -4935,7 +4935,7 @@
       "input": 0.95,
       "output": 4,
       "blended": 1.7125,
-      "display": "$0.95/$4 (USD/百万token)"
+      "display": "¥6.5/¥27"
     },
     "flags": {
       "frontier": false,
@@ -4972,15 +4972,19 @@
       "console": "https://platform.moonshot.cn"
     },
     "license": "MIT",
-    "cn_pricing": null,
+    "cn_pricing": {
+      "input": 6.5,
+      "output": 27,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验）"
+    },
     "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
-      "prompt": 0.6,
+      "prompt": 0.63,
       "completion": 3.5
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 63.9
+    "data_completeness_pct": 71.4
   },
   {
     "id": "qwen3-8-2-4t-a95b",
@@ -4994,7 +4998,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 40.6047562502531,
+      "median_tps": 39.96104726002685,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5046,7 +5050,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 131072
+      "max_output_tokens": 900000
     },
     "url": "https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b",
     "vendor_links": {
@@ -5076,7 +5080,7 @@
       "agentic": 94.4
     },
     "speed": {
-      "median_tps": 85.17638107521617,
+      "median_tps": 83.70232052981889,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5138,7 +5142,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 72667973898,
+    "openrouter_weekly_tokens": 4206658364144,
     "openrouter_pricing": {
       "prompt": 5.0,
       "completion": 25.0
@@ -5170,7 +5174,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 73.85128851762748,
+      "median_tps": 85.82882669606279,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5233,7 +5237,7 @@
     },
     "license": "Apache 2.0",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 754692138856,
+    "openrouter_weekly_tokens": 148944411530,
     "openrouter_pricing": {
       "prompt": 0.15,
       "completion": 0.47
@@ -5295,7 +5299,7 @@
       "has_speed": false,
       "has_pricing": false,
       "data_complete": false,
-      "tools_calling": null
+      "tools_calling": true
     },
     "meta": {
       "context_window": 262144,
@@ -5304,17 +5308,27 @@
       "release_date": "2026-07-14",
       "knowledge_cutoff": null,
       "omniscience": null,
-      "modalities": null,
-      "max_output_tokens": null
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "max_output_tokens": 235929
     },
     "url": "https://artificialanalysis.ai/models/motif-0714",
     "vendor_links": {},
     "license": null,
     "openrouter_weekly_tokens": null,
-    "openrouter_pricing": null,
+    "openrouter_pricing": {
+      "prompt": 0.3,
+      "completion": 1.2
+    },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 26.3
+    "data_completeness_pct": 30.1
   },
   {
     "id": "ling-3-1-flash",
@@ -5328,7 +5342,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 118.84445545322666,
+      "median_tps": 96.53868673901586,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5390,8 +5404,8 @@
     "cn_pricing": null,
     "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
-      "prompt": 0.04,
-      "completion": 0.14
+      "prompt": 0.4,
+      "completion": 1.2
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -5473,14 +5487,14 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 221057957178,
+    "openrouter_weekly_tokens": null,
     "openrouter_pricing": {
       "prompt": 0.75,
       "completion": 3.75
     },
     "arena_rankings": {},
     "arena_votes": 21539,
-    "data_completeness_pct": 47.4
+    "data_completeness_pct": 45.1
   },
   {
     "id": "hy3",
@@ -5494,7 +5508,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 67.2319493182148,
+      "median_tps": 61.995150017945434,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5529,7 +5543,7 @@
       "has_speed": true,
       "has_pricing": true,
       "data_complete": false,
-      "tools_calling": true
+      "tools_calling": null
     },
     "meta": {
       "context_window": 256000,
@@ -5538,15 +5552,8 @@
       "release_date": "2026-07-06",
       "knowledge_cutoff": null,
       "omniscience": null,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "max_output_tokens": 128000
+      "modalities": null,
+      "max_output_tokens": null
     },
     "url": "https://artificialanalysis.ai/models/hy3",
     "vendor_links": {
@@ -5555,14 +5562,11 @@
     },
     "license": "Tencent License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 2764831385156,
-    "openrouter_pricing": {
-      "prompt": 0.08,
-      "completion": 0.33
-    },
+    "openrouter_weekly_tokens": null,
+    "openrouter_pricing": null,
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 58.6
+    "data_completeness_pct": 52.6
   },
   {
     "id": "gpt-5-5-instant",
@@ -5576,7 +5580,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 135.31602673253295,
+      "median_tps": 133.98073581588824,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5659,7 +5663,7 @@
       "agentic": 98.5
     },
     "speed": {
-      "median_tps": 88.01406090890742,
+      "median_tps": 89.03157141801015,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5721,14 +5725,14 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": null,
+    "openrouter_weekly_tokens": 388120469419,
     "openrouter_pricing": {
       "prompt": 10.0,
       "completion": 50.0
     },
     "arena_rankings": {},
     "arena_votes": 38387,
-    "data_completeness_pct": 60.2
+    "data_completeness_pct": 62.4
   },
   {
     "id": "muse-spark-1-1",
@@ -5742,7 +5746,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 185.89440908520427,
+      "median_tps": 188.87620178317516,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5836,7 +5840,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 168.69086841869048,
+      "median_tps": 172.93609864679433,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -5901,10 +5905,10 @@
       "output": 28.0,
       "source": "open.bigmodel.cn/pricing"
     },
-    "openrouter_weekly_tokens": 881443158417,
+    "openrouter_weekly_tokens": 254594678006,
     "openrouter_pricing": {
-      "prompt": 0.01,
-      "completion": 6.8
+      "prompt": 0.07,
+      "completion": 5.2
     },
     "arena_rankings": {},
     "arena_votes": null,
@@ -5990,7 +5994,7 @@
       "agentic": null
     },
     "speed": {
-      "median_tps": 123.29527528960512,
+      "median_tps": 122.43297871976434,
       "ttft_seconds": null,
       "e2e_seconds": null,
       "p05_tps": null,
@@ -6014,7 +6018,7 @@
       "input": 0.14,
       "output": 0.28,
       "blended": 0.175,
-      "display": "$0.14/$0.28 (USD/百万token)"
+      "display": "¥3/¥9 (忙时；闲时 ¥1.5/¥4.5)"
     },
     "flags": {
       "frontier": false,
@@ -6042,7 +6046,7 @@
           "text"
         ]
       },
-      "max_output_tokens": 943718
+      "max_output_tokens": 384000
     },
     "url": "https://artificialanalysis.ai/models/deepseek-v4-flash",
     "vendor_links": {
@@ -6050,14 +6054,18 @@
       "console": "https://platform.deepseek.com"
     },
     "license": "DeepSeek License",
-    "cn_pricing": null,
-    "openrouter_weekly_tokens": 3560989712375,
+    "cn_pricing": {
+      "input": 3,
+      "output": 9,
+      "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1.5/¥4.5"
+    },
+    "openrouter_weekly_tokens": 1490222229512,
     "openrouter_pricing": {
-      "prompt": 0.04,
-      "completion": 0.3
+      "prompt": 0.06,
+      "completion": 0.18
     },
     "arena_rankings": {},
     "arena_votes": null,
-    "data_completeness_pct": 58.6
+    "data_completeness_pct": 66.2
   }
 ]
