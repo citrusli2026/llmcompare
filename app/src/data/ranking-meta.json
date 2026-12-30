@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:05:39.198160+00:00",
+  "generated_at": "2026-12-30T10:34:32.254688+00:00",
   "version": "1.0",
   "manual_price_verified_at": "2026-12-30",
   "partial_update": true,
@@ -14,7 +14,7 @@
     },
     "openrouter": {
       "ok": true,
-      "cached": false,
+      "cached": true,
       "degraded": false,
       "error": null,
       "coverage": 0.425,
@@ -22,12 +22,12 @@
       "data_as_of": "2026-12-30T10:05:39.198252+00:00"
     },
     "arena": {
-      "ok": false,
-      "cached": true,
-      "degraded": true,
-      "error": "============================================================\nFetching Arena Leaderboard snapshots...\n[WARN] Invalid or unavailable official Arena text_style_control snapshot\n[WARN] Official snapshot unavailable; trying existing mirror/cache fallback\nLatest announced snapshot date: 2026-12-30\n  [SKIP] 2026-12-30: 上游无榜单数据（空快照）\n  [ERROR] All 1 fetch attempts failed for https://raw.githubusercontent.com/oolong-tea-2026/arena-ai-leaderboards/main/data/2026-12-29/_index.json: HTTP Error 404: Not Found",
-      "coverage": 0.151,
-      "data_as_of": null
+      "ok": true,
+      "cached": false,
+      "degraded": false,
+      "error": null,
+      "coverage": 0.671,
+      "data_as_of": "2026-12-28"
     }
   },
   "stats": {

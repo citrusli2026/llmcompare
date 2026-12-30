@@ -80,9 +80,20 @@
       "prompt": 4.0,
       "completion": 20.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 54.9
+    "arena_rankings": {
+      "text": {
+        "rank": 2,
+        "score": 1530.7927804498681,
+        "votes": 15338
+      },
+      "code": {
+        "rank": 11,
+        "score": 1757.8797890636085,
+        "votes": 6001
+      }
+    },
+    "arena_votes": 15338,
+    "data_completeness_pct": 62.4
   },
   {
     "id": "claude-opus-5-5",
@@ -165,17 +176,22 @@
     },
     "arena_rankings": {
       "text": {
-        "rank": 7,
-        "score": 1497.0,
-        "votes": 82189
+        "rank": 8,
+        "score": 1503.0539602526533,
+        "votes": 25712
+      },
+      "code": {
+        "rank": 4,
+        "score": 1820.805185261784,
+        "votes": 7148
       },
       "vision": {
-        "rank": 4,
-        "score": 1298.0,
-        "votes": 23169
+        "rank": 13,
+        "score": 1292.3207768919292,
+        "votes": 8556
       }
     },
-    "arena_votes": 4552,
+    "arena_votes": 25712,
     "data_completeness_pct": 62.4
   },
   {
@@ -257,9 +273,25 @@
       "prompt": 10.0,
       "completion": 50.0
     },
-    "arena_rankings": {},
-    "arena_votes": 5057,
-    "data_completeness_pct": 63.9
+    "arena_rankings": {
+      "text": {
+        "rank": 39,
+        "score": 1477.6031911791686,
+        "votes": 26899
+      },
+      "code": {
+        "rank": 9,
+        "score": 1765.8183743668142,
+        "votes": 11328
+      },
+      "vision": {
+        "rank": 21,
+        "score": 1285.6747939036254,
+        "votes": 8572
+      }
+    },
+    "arena_votes": 26899,
+    "data_completeness_pct": 71.4
   },
   {
     "id": "gpt-6-1-sol",
@@ -340,9 +372,25 @@
       "prompt": 2.0,
       "completion": 10.0
     },
-    "arena_rankings": {},
-    "arena_votes": 1965,
-    "data_completeness_pct": 54.9
+    "arena_rankings": {
+      "text": {
+        "rank": 34,
+        "score": 1481.817915998804,
+        "votes": 21765
+      },
+      "code": {
+        "rank": 14,
+        "score": 1750.232351332804,
+        "votes": 8788
+      },
+      "vision": {
+        "rank": 17,
+        "score": 1289.696442744903,
+        "votes": 7271
+      }
+    },
+    "arena_votes": 21765,
+    "data_completeness_pct": 62.4
   },
   {
     "id": "claude-sonnet-5-5",
@@ -423,9 +471,25 @@
       "prompt": 2.0,
       "completion": 10.0
     },
-    "arena_rankings": {},
-    "arena_votes": 2150,
-    "data_completeness_pct": 54.9
+    "arena_rankings": {
+      "text": {
+        "rank": 54,
+        "score": 1472.2295415756819,
+        "votes": 24368
+      },
+      "code": {
+        "rank": 8,
+        "score": 1769.3537238167798,
+        "votes": 9305
+      },
+      "vision": {
+        "rank": 52,
+        "score": 1263.6972442985223,
+        "votes": 8033
+      }
+    },
+    "arena_votes": 24368,
+    "data_completeness_pct": 62.4
   },
   {
     "id": "gpt-6-1-terra",
@@ -506,9 +570,25 @@
       "prompt": 1.0,
       "completion": 5.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 54.9
+    "arena_rankings": {
+      "text": {
+        "rank": 48,
+        "score": 1474.1526980634007,
+        "votes": 16500
+      },
+      "code": {
+        "rank": 23,
+        "score": 1694.0400051551746,
+        "votes": 7530
+      },
+      "vision": {
+        "rank": 43,
+        "score": 1272.6650076208666,
+        "votes": 6076
+      }
+    },
+    "arena_votes": 16500,
+    "data_completeness_pct": 62.4
   },
   {
     "id": "gemini-4-argon",
@@ -591,9 +671,20 @@
       "prompt": 4.0,
       "completion": 20.0
     },
-    "arena_rankings": {},
-    "arena_votes": 4932,
-    "data_completeness_pct": 52.6
+    "arena_rankings": {
+      "text": {
+        "rank": 3,
+        "score": 1523.2714242982217,
+        "votes": 44206
+      },
+      "code": {
+        "rank": 26,
+        "score": 1684.073024905794,
+        "votes": 7938
+      }
+    },
+    "arena_votes": 44206,
+    "data_completeness_pct": 60.2
   },
   {
     "id": "muse-wonder-full",
@@ -675,9 +766,15 @@
       "prompt": 4.0,
       "completion": 20.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 30.1
+    "arena_rankings": {
+      "code": {
+        "rank": 19,
+        "score": 1721.6037453700628,
+        "votes": 2021
+      }
+    },
+    "arena_votes": 2021,
+    "data_completeness_pct": 37.6
   },
   {
     "id": "claude-fable-5-1",
@@ -758,9 +855,25 @@
       "prompt": 10.0,
       "completion": 50.0
     },
-    "arena_rankings": {},
-    "arena_votes": 11800,
-    "data_completeness_pct": 62.4
+    "arena_rankings": {
+      "text": {
+        "rank": 11,
+        "score": 1500.251046195727,
+        "votes": 28335
+      },
+      "code": {
+        "rank": 16,
+        "score": 1740.1760772261148,
+        "votes": 12821
+      },
+      "vision": {
+        "rank": 16,
+        "score": 1289.8302347454776,
+        "votes": 9375
+      }
+    },
+    "arena_votes": 28335,
+    "data_completeness_pct": 69.9
   },
   {
     "id": "kimi-k3-1-pro",
@@ -846,9 +959,20 @@
       "prompt": 0.3,
       "completion": 8.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "arena_rankings": {
+      "text": {
+        "rank": 36,
+        "score": 1481.0610533663764,
+        "votes": 16655
+      },
+      "code": {
+        "rank": 27,
+        "score": 1681.7838208448422,
+        "votes": 8588
+      }
+    },
+    "arena_votes": 16655,
+    "data_completeness_pct": 73.7
   },
   {
     "id": "claude-opus-5",
@@ -931,17 +1055,22 @@
     },
     "arena_rankings": {
       "text": {
-        "rank": 7,
-        "score": 1497.0,
-        "votes": 82189
+        "rank": 23,
+        "score": 1489.6342595684478,
+        "votes": 72615
+      },
+      "code": {
+        "rank": 25,
+        "score": 1691.7512518036115,
+        "votes": 19255
       },
       "vision": {
-        "rank": 4,
-        "score": 1298.0,
-        "votes": 23169
+        "rank": 22,
+        "score": 1285.4336266401644,
+        "votes": 19012
       }
     },
-    "arena_votes": 4552,
+    "arena_votes": 72615,
     "data_completeness_pct": 69.9
   },
   {
@@ -1023,9 +1152,25 @@
       "prompt": 2.0,
       "completion": 10.0
     },
-    "arena_rankings": {},
-    "arena_votes": 3221,
-    "data_completeness_pct": 52.6
+    "arena_rankings": {
+      "text": {
+        "rank": 73,
+        "score": 1459.5919082739197,
+        "votes": 29531
+      },
+      "code": {
+        "rank": 28,
+        "score": 1673.9465284187656,
+        "votes": 10323
+      },
+      "vision": {
+        "rank": 57,
+        "score": 1257.10430782604,
+        "votes": 8620
+      }
+    },
+    "arena_votes": 29531,
+    "data_completeness_pct": 60.2
   },
   {
     "id": "muse-wonder",
@@ -1107,9 +1252,25 @@
       "prompt": 4.0,
       "completion": 20.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 52.6
+    "arena_rankings": {
+      "text": {
+        "rank": 5,
+        "score": 1513.50271041184,
+        "votes": 28292
+      },
+      "code": {
+        "rank": 39,
+        "score": 1642.4087783751331,
+        "votes": 9564
+      },
+      "vision": {
+        "rank": 3,
+        "score": 1307.2391895083592,
+        "votes": 9007
+      }
+    },
+    "arena_votes": 28292,
+    "data_completeness_pct": 60.2
   },
   {
     "id": "muse-spark-1-3",
@@ -1192,17 +1353,22 @@
     },
     "arena_rankings": {
       "text": {
-        "rank": 12,
-        "score": 1491.0,
-        "votes": 37238
+        "rank": 14,
+        "score": 1497.8986907461413,
+        "votes": 42087
+      },
+      "code": {
+        "rank": 37,
+        "score": 1651.6586654869952,
+        "votes": 16284
       },
       "vision": {
-        "rank": 8,
-        "score": 1294.0,
-        "votes": 5868
+        "rank": 15,
+        "score": 1290.5961019694766,
+        "votes": 13748
       }
     },
-    "arena_votes": 12343,
+    "arena_votes": 42087,
     "data_completeness_pct": 67.7
   },
   {
@@ -1284,9 +1450,20 @@
       "prompt": 0.1,
       "completion": 0.5
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 54.9
+    "arena_rankings": {
+      "text": {
+        "rank": 143,
+        "score": 1423.4455501628681,
+        "votes": 30070
+      },
+      "code": {
+        "rank": 58,
+        "score": 1593.2769661090363,
+        "votes": 15818
+      }
+    },
+    "arena_votes": 30070,
+    "data_completeness_pct": 62.4
   },
   {
     "id": "grok-4-7",
@@ -1367,9 +1544,25 @@
       "prompt": 2.0,
       "completion": 6.0
     },
-    "arena_rankings": {},
-    "arena_votes": 3734,
-    "data_completeness_pct": 54.9
+    "arena_rankings": {
+      "text": {
+        "rank": 104,
+        "score": 1443.4924470957176,
+        "votes": 37338
+      },
+      "code": {
+        "rank": 40,
+        "score": 1641.1573291439677,
+        "votes": 11776
+      },
+      "vision": {
+        "rank": 66,
+        "score": 1249.2653580406688,
+        "votes": 12008
+      }
+    },
+    "arena_votes": 37338,
+    "data_completeness_pct": 62.4
   },
   {
     "id": "tencent-hy4",
@@ -1539,18 +1732,23 @@
       "completion": 6.0
     },
     "arena_rankings": {
+      "text": {
+        "rank": 30,
+        "score": 1484.7371812840106,
+        "votes": 52192
+      },
       "code": {
-        "rank": 10,
-        "score": 1672.0,
-        "votes": 3450
+        "rank": 30,
+        "score": 1670.470506349464,
+        "votes": 3328
       },
       "vision": {
-        "rank": 2,
-        "score": 1301.0,
-        "votes": 10040
+        "rank": 10,
+        "score": 1293.4487683947455,
+        "votes": 12228
       }
     },
-    "arena_votes": 10040,
+    "arena_votes": 52192,
     "data_completeness_pct": 75.2
   },
   {
@@ -1719,9 +1917,20 @@
       "prompt": 2.0,
       "completion": 12.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 67.7
+    "arena_rankings": {
+      "text": {
+        "rank": 59,
+        "score": 1468.2461404023195,
+        "votes": 48076
+      },
+      "vision": {
+        "rank": 46,
+        "score": 1267.4861878715876,
+        "votes": 13028
+      }
+    },
+    "arena_votes": 48076,
+    "data_completeness_pct": 75.2
   },
   {
     "id": "glm-5-3",
@@ -1801,9 +2010,20 @@
       "prompt": 0.08,
       "completion": 1.55
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "arena_rankings": {
+      "text": {
+        "rank": 33,
+        "score": 1481.8301860234724,
+        "votes": 45747
+      },
+      "code": {
+        "rank": 48,
+        "score": 1619.9210002631494,
+        "votes": 16608
+      }
+    },
+    "arena_votes": 45747,
+    "data_completeness_pct": 73.7
   },
   {
     "id": "grok-4-6",
@@ -1884,9 +2104,25 @@
       "prompt": 2.0,
       "completion": 6.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 60.2
+    "arena_rankings": {
+      "text": {
+        "rank": 80,
+        "score": 1456.5595014708344,
+        "votes": 34085
+      },
+      "code": {
+        "rank": 49,
+        "score": 1618.5110608515242,
+        "votes": 11942
+      },
+      "vision": {
+        "rank": 51,
+        "score": 1263.9944366584384,
+        "votes": 8483
+      }
+    },
+    "arena_votes": 34085,
+    "data_completeness_pct": 67.7
   },
   {
     "id": "gemini-3-8-flash",
@@ -1969,9 +2205,25 @@
       "prompt": 0.83,
       "completion": 4.12
     },
-    "arena_rankings": {},
-    "arena_votes": 26298,
-    "data_completeness_pct": 62.4
+    "arena_rankings": {
+      "text": {
+        "rank": 13,
+        "score": 1498.0664745725749,
+        "votes": 137150
+      },
+      "code": {
+        "rank": 62,
+        "score": 1585.2455470188793,
+        "votes": 17993
+      },
+      "vision": {
+        "rank": 9,
+        "score": 1293.983532181462,
+        "votes": 16934
+      }
+    },
+    "arena_votes": 137150,
+    "data_completeness_pct": 69.9
   },
   {
     "id": "inkling-2-small",
@@ -2050,9 +2302,25 @@
       "prompt": 0.19,
       "completion": 1.5
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "arena_rankings": {
+      "text": {
+        "rank": 170,
+        "score": 1409.7897240192815,
+        "votes": 2624
+      },
+      "code": {
+        "rank": 41,
+        "score": 1639.5018840475293,
+        "votes": 1220
+      },
+      "vision": {
+        "rank": 91,
+        "score": 1221.3869014609518,
+        "votes": 5401
+      }
+    },
+    "arena_votes": 5401,
+    "data_completeness_pct": 73.7
   },
   {
     "id": "mimo-v2-6-pro",
@@ -2136,13 +2404,23 @@
       "completion": 0.87
     },
     "arena_rankings": {
+      "text": {
+        "rank": 37,
+        "score": 1480.650918583535,
+        "votes": 4018
+      },
       "code": {
-        "rank": 19,
-        "score": 1630.0,
-        "votes": 3415
+        "rank": 46,
+        "score": 1626.8617581098124,
+        "votes": 13669
+      },
+      "vision": {
+        "rank": 68,
+        "score": 1247.8492469339235,
+        "votes": 1776
       }
     },
-    "arena_votes": 3415,
+    "arena_votes": 13669,
     "data_completeness_pct": 66.2
   },
   {
@@ -2306,9 +2584,15 @@
       "prompt": 0.15,
       "completion": 0.6
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 58.6
+    "arena_rankings": {
+      "code": {
+        "rank": 67,
+        "score": 1581.8160415805498,
+        "votes": 8688
+      }
+    },
+    "arena_votes": 8688,
+    "data_completeness_pct": 66.2
   },
   {
     "id": "step-5-preview",
@@ -2390,9 +2674,25 @@
       "prompt": 1.0,
       "completion": 2.7
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 56.4
+    "arena_rankings": {
+      "text": {
+        "rank": 97,
+        "score": 1448.449697698833,
+        "votes": 12127
+      },
+      "code": {
+        "rank": 64,
+        "score": 1582.6670774399913,
+        "votes": 10064
+      },
+      "vision": {
+        "rank": 69,
+        "score": 1247.5464050021124,
+        "votes": 6847
+      }
+    },
+    "arena_votes": 12127,
+    "data_completeness_pct": 63.9
   },
   {
     "id": "glm-5-3-flash",
@@ -2474,9 +2774,25 @@
       "prompt": 0.07,
       "completion": 0.25
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "arena_rankings": {
+      "text": {
+        "rank": 46,
+        "score": 1474.89704545179,
+        "votes": 83837
+      },
+      "code": {
+        "rank": 54,
+        "score": 1612.051867159256,
+        "votes": 28517
+      },
+      "vision": {
+        "rank": 40,
+        "score": 1275.4103941820083,
+        "votes": 59888
+      }
+    },
+    "arena_votes": 83837,
+    "data_completeness_pct": 73.7
   },
   {
     "id": "mimo-v2-6-flash",
@@ -2560,13 +2876,23 @@
       "completion": 0.28
     },
     "arena_rankings": {
+      "text": {
+        "rank": 92,
+        "score": 1450.1872503897691,
+        "votes": 54595
+      },
       "code": {
-        "rank": 16,
-        "score": 1636.0,
-        "votes": 3851
+        "rank": 42,
+        "score": 1635.4617619406715,
+        "votes": 12010
+      },
+      "vision": {
+        "rank": 72,
+        "score": 1244.4060416564998,
+        "votes": 19576
       }
     },
-    "arena_votes": 3851,
+    "arena_votes": 54595,
     "data_completeness_pct": 66.2
   },
   {
@@ -2647,9 +2973,25 @@
       "prompt": 0.7,
       "completion": 2.1
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 56.4
+    "arena_rankings": {
+      "text": {
+        "rank": 142,
+        "score": 1424.1602591817386,
+        "votes": 22188
+      },
+      "code": {
+        "rank": 70,
+        "score": 1574.4524917401095,
+        "votes": 5512
+      },
+      "vision": {
+        "rank": 84,
+        "score": 1231.016904368157,
+        "votes": 8253
+      }
+    },
+    "arena_votes": 22188,
+    "data_completeness_pct": 63.9
   },
   {
     "id": "mistral-large-4-preview",
@@ -2814,18 +3156,13 @@
       "completion": 4.25
     },
     "arena_rankings": {
-      "text": {
-        "rank": 12,
-        "score": 1491.0,
-        "votes": 37238
-      },
-      "vision": {
-        "rank": 8,
-        "score": 1294.0,
-        "votes": 5868
+      "code": {
+        "rank": 86,
+        "score": 1520.142313853958,
+        "votes": 2614
       }
     },
-    "arena_votes": 14120,
+    "arena_votes": 2614,
     "data_completeness_pct": 71.4
   },
   {
@@ -2998,9 +3335,25 @@
       "prompt": 0.3,
       "completion": 1.2
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 81.2
+    "arena_rankings": {
+      "text": {
+        "rank": 127,
+        "score": 1431.8974894263781,
+        "votes": 88613
+      },
+      "code": {
+        "rank": 99,
+        "score": 1484.3528701030773,
+        "votes": 20707
+      },
+      "vision": {
+        "rank": 83,
+        "score": 1231.1814898210282,
+        "votes": 20811
+      }
+    },
+    "arena_votes": 88613,
+    "data_completeness_pct": 88.7
   },
   {
     "id": "k2-horizon-375b-a23b",
@@ -3222,9 +3575,25 @@
       "prompt": 0.19,
       "completion": 15.9
     },
-    "arena_rankings": {},
-    "arena_votes": 28280,
-    "data_completeness_pct": 71.4
+    "arena_rankings": {
+      "text": {
+        "rank": 26,
+        "score": 1487.6072142332505,
+        "votes": 54878
+      },
+      "code": {
+        "rank": 32,
+        "score": 1658.7131324534223,
+        "votes": 25762
+      },
+      "vision": {
+        "rank": 28,
+        "score": 1281.7505932942038,
+        "votes": 26494
+      }
+    },
+    "arena_votes": 54878,
+    "data_completeness_pct": 78.9
   },
   {
     "id": "inkling-small",
@@ -3304,9 +3673,25 @@
       "prompt": 0.36,
       "completion": 0.96
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "arena_rankings": {
+      "text": {
+        "rank": 175,
+        "score": 1405.477395325071,
+        "votes": 37042
+      },
+      "code": {
+        "rank": 125,
+        "score": 1407.5885373451304,
+        "votes": 5154
+      },
+      "vision": {
+        "rank": 101,
+        "score": 1207.766610551723,
+        "votes": 9117
+      }
+    },
+    "arena_votes": 37042,
+    "data_completeness_pct": 73.7
   },
   {
     "id": "inkling",
@@ -3386,9 +3771,20 @@
       "prompt": 1.2,
       "completion": 5.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 63.9
+    "arena_rankings": {
+      "text": {
+        "rank": 107,
+        "score": 1442.2116302172756,
+        "votes": 61976
+      },
+      "code": {
+        "rank": 123,
+        "score": 1414.6353802786393,
+        "votes": 16885
+      }
+    },
+    "arena_votes": 61976,
+    "data_completeness_pct": 71.4
   },
   {
     "id": "nemotron-3-ultra",
@@ -3704,9 +4100,25 @@
       "prompt": 1.5,
       "completion": 9.0
     },
-    "arena_rankings": {},
-    "arena_votes": 12467,
-    "data_completeness_pct": 60.2
+    "arena_rankings": {
+      "text": {
+        "rank": 38,
+        "score": 1477.9289074453102,
+        "votes": 46999
+      },
+      "code": {
+        "rank": 94,
+        "score": 1499.6181374909374,
+        "votes": 9047
+      },
+      "vision": {
+        "rank": 26,
+        "score": 1282.4926748235232,
+        "votes": 15150
+      }
+    },
+    "arena_votes": 46999,
+    "data_completeness_pct": 67.7
   },
   {
     "id": "muse-spark-1-2",
@@ -3789,17 +4201,22 @@
     },
     "arena_rankings": {
       "text": {
-        "rank": 12,
-        "score": 1491.0,
-        "votes": 37238
+        "rank": 18,
+        "score": 1494.4551980409803,
+        "votes": 26119
+      },
+      "code": {
+        "rank": 83,
+        "score": 1533.4844976637482,
+        "votes": 2097
       },
       "vision": {
-        "rank": 8,
-        "score": 1294.0,
-        "votes": 5868
+        "rank": 14,
+        "score": 1292.2774453083077,
+        "votes": 1893
       }
     },
-    "arena_votes": 4356,
+    "arena_votes": 26119,
     "data_completeness_pct": 60.2
   },
   {
@@ -3881,9 +4298,20 @@
       "prompt": 5.5,
       "completion": 33.0
     },
-    "arena_rankings": {},
-    "arena_votes": 36656,
-    "data_completeness_pct": 60.2
+    "arena_rankings": {
+      "text": {
+        "rank": 29,
+        "score": 1485.2199971344232,
+        "votes": 43319
+      },
+      "vision": {
+        "rank": 20,
+        "score": 1287.7055783670544,
+        "votes": 12128
+      }
+    },
+    "arena_votes": 43319,
+    "data_completeness_pct": 67.7
   },
   {
     "id": "grok-build-0-1-0616",
@@ -4035,9 +4463,25 @@
       "prompt": 2.0,
       "completion": 10.0
     },
-    "arena_rankings": {},
-    "arena_votes": 2150,
-    "data_completeness_pct": 47.4
+    "arena_rankings": {
+      "text": {
+        "rank": 70,
+        "score": 1461.0190743096,
+        "votes": 52215
+      },
+      "code": {
+        "rank": 79,
+        "score": 1540.2694868920867,
+        "votes": 16500
+      },
+      "vision": {
+        "rank": 54,
+        "score": 1261.0155750827068,
+        "votes": 14553
+      }
+    },
+    "arena_votes": 52215,
+    "data_completeness_pct": 54.9
   },
   {
     "id": "nex-n2-pro",
@@ -4333,9 +4777,15 @@
       "prompt": 1.48,
       "completion": 4.42
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 67.7
+    "arena_rankings": {
+      "text": {
+        "rank": 52,
+        "score": 1473.1376851492762,
+        "votes": 3869
+      }
+    },
+    "arena_votes": 3869,
+    "data_completeness_pct": 75.2
   },
   {
     "id": "step-3-7-flash",
@@ -4676,9 +5126,25 @@
       "prompt": 0.75,
       "completion": 3.75
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 52.6
+    "arena_rankings": {
+      "text": {
+        "rank": 31,
+        "score": 1482.7409622033106,
+        "votes": 34926
+      },
+      "code": {
+        "rank": 80,
+        "score": 1537.8881408350271,
+        "votes": 8384
+      },
+      "vision": {
+        "rank": 31,
+        "score": 1280.2037957748116,
+        "votes": 10157
+      }
+    },
+    "arena_votes": 34926,
+    "data_completeness_pct": 60.2
   },
   {
     "id": "grok-4-5",
@@ -4759,9 +5225,25 @@
       "prompt": 2.0,
       "completion": 6.0
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 52.6
+    "arena_rankings": {
+      "text": {
+        "rank": 62,
+        "score": 1465.6540474351748,
+        "votes": 38654
+      },
+      "code": {
+        "rank": 76,
+        "score": 1552.7065103381397,
+        "votes": 10644
+      },
+      "vision": {
+        "rank": 32,
+        "score": 1280.0415243821176,
+        "votes": 13781
+      }
+    },
+    "arena_votes": 38654,
+    "data_completeness_pct": 60.2
   },
   {
     "id": "solar-open2-250b",
@@ -4982,9 +5464,15 @@
       "prompt": 0.63,
       "completion": 3.5
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 71.4
+    "arena_rankings": {
+      "code": {
+        "rank": 102,
+        "score": 1474.591544404043,
+        "votes": 4830
+      }
+    },
+    "arena_votes": 4830,
+    "data_completeness_pct": 78.9
   },
   {
     "id": "qwen3-8-2-4t-a95b",
@@ -5149,17 +5637,22 @@
     },
     "arena_rankings": {
       "text": {
-        "rank": 7,
-        "score": 1497.0,
-        "votes": 82189
+        "rank": 32,
+        "score": 1482.2425295082498,
+        "votes": 62477
+      },
+      "code": {
+        "rank": 75,
+        "score": 1555.714041601217,
+        "votes": 17774
       },
       "vision": {
-        "rank": 4,
-        "score": 1298.0,
-        "votes": 23169
+        "rank": 23,
+        "score": 1285.1516015488705,
+        "votes": 17940
       }
     },
-    "arena_votes": 18350,
+    "arena_votes": 62477,
     "data_completeness_pct": 69.9
   },
   {
@@ -5244,12 +5737,12 @@
     },
     "arena_rankings": {
       "code": {
-        "rank": 17,
-        "score": 1632.0,
-        "votes": 6711
+        "rank": 45,
+        "score": 1627.9670534073432,
+        "votes": 14822
       }
     },
-    "arena_votes": 6711,
+    "arena_votes": 14822,
     "data_completeness_pct": 66.2
   },
   {
@@ -5492,9 +5985,25 @@
       "prompt": 0.75,
       "completion": 3.75
     },
-    "arena_rankings": {},
-    "arena_votes": 21539,
-    "data_completeness_pct": 45.1
+    "arena_rankings": {
+      "text": {
+        "rank": 22,
+        "score": 1490.4001201753692,
+        "votes": 32702
+      },
+      "code": {
+        "rank": 60,
+        "score": 1589.3101993068622,
+        "votes": 14304
+      },
+      "vision": {
+        "rank": 11,
+        "score": 1293.1791981572555,
+        "votes": 6654
+      }
+    },
+    "arena_votes": 32702,
+    "data_completeness_pct": 52.6
   },
   {
     "id": "hy3",
@@ -5564,9 +6073,20 @@
     "cn_pricing": null,
     "openrouter_weekly_tokens": null,
     "openrouter_pricing": null,
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 52.6
+    "arena_rankings": {
+      "text": {
+        "rank": 81,
+        "score": 1456.512620474773,
+        "votes": 19282
+      },
+      "code": {
+        "rank": 93,
+        "score": 1508.3244030236774,
+        "votes": 8480
+      }
+    },
+    "arena_votes": 19282,
+    "data_completeness_pct": 60.2
   },
   {
     "id": "gpt-5-5-instant",
@@ -5647,9 +6167,20 @@
       "prompt": 5.0,
       "completion": 30.0
     },
-    "arena_rankings": {},
-    "arena_votes": 27223,
-    "data_completeness_pct": 56.4
+    "arena_rankings": {
+      "text": {
+        "rank": 51,
+        "score": 1473.3955169494504,
+        "votes": 26656
+      },
+      "vision": {
+        "rank": 38,
+        "score": 1277.5713329385649,
+        "votes": 7511
+      }
+    },
+    "arena_votes": 26656,
+    "data_completeness_pct": 63.9
   },
   {
     "id": "claude-fable-5",
@@ -5730,9 +6261,25 @@
       "prompt": 10.0,
       "completion": 50.0
     },
-    "arena_rankings": {},
-    "arena_votes": 38387,
-    "data_completeness_pct": 62.4
+    "arena_rankings": {
+      "text": {
+        "rank": 6,
+        "score": 1503.7997636721177,
+        "votes": 44883
+      },
+      "code": {
+        "rank": 47,
+        "score": 1625.5026672268093,
+        "votes": 16669
+      },
+      "vision": {
+        "rank": 2,
+        "score": 1309.0422143299284,
+        "votes": 15279
+      }
+    },
+    "arena_votes": 44883,
+    "data_completeness_pct": 69.9
   },
   {
     "id": "muse-spark-1-1",
@@ -5815,17 +6362,22 @@
     },
     "arena_rankings": {
       "text": {
-        "rank": 12,
-        "score": 1491.0,
-        "votes": 37238
+        "rank": 21,
+        "score": 1491.3996240598415,
+        "votes": 44911
+      },
+      "code": {
+        "rank": 78,
+        "score": 1541.332393302079,
+        "votes": 7718
       },
       "vision": {
-        "rank": 8,
-        "score": 1294.0,
-        "votes": 5868
+        "rank": 34,
+        "score": 1279.059119885405,
+        "votes": 13181
       }
     },
-    "arena_votes": 37238,
+    "arena_votes": 44911,
     "data_completeness_pct": 60.2
   },
   {
@@ -5910,9 +6462,20 @@
       "prompt": 0.07,
       "completion": 5.2
     },
-    "arena_rankings": {},
-    "arena_votes": null,
-    "data_completeness_pct": 66.2
+    "arena_rankings": {
+      "text": {
+        "rank": 42,
+        "score": 1475.4754175687567,
+        "votes": 53437
+      },
+      "code": {
+        "rank": 55,
+        "score": 1608.1213174657005,
+        "votes": 17663
+      }
+    },
+    "arena_votes": 53437,
+    "data_completeness_pct": 73.7
   },
   {
     "id": "quasar-438b",
