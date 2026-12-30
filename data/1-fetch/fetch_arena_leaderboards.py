@@ -55,53 +55,76 @@ OUTPUT_PATH = OUTPUT_DIR / "arena_leaderboards.json"
 LEADERBOARDS = ["text", "code", "vision"]
 # Official CC-BY-4.0 dataset, latest overall snapshots. Code Arena is webdev.
 OFFICIAL_DATASET = "lmarena-ai/leaderboard-dataset"
-OFFICIAL_URL = "https://datasets-server.huggingface.co/rows"
+OFFICIAL_URL = "https://datasets-server.huggingface.co/filter"
 OFFICIAL_CONFIGS = {"text": "text_style_control", "code": "webdev", "vision": "vision_style_control"}
 OFFICIAL_MAX_AGE_DAYS = 7
 
 
 def fetch_official_board(config):
-    """Read and validate the entire latest split; never publish a first-page-only board."""
-    rows = []
+    """Fetch the latest overall category; do not page through every subcategory.
+
+    December 2026 text_style_control latest has over 11k rows, but only ~437
+    overall. HF filter row_idx refers to the original split, not page offsets.
+    """
+    def invalid(reason):
+        print(f"[WARN] official Arena {config}: {reason}")
+        return None
+    rows, seen_indices = [], set()
     expected = None
     offset = 0
     while expected is None or offset < expected:
-        params = urlencode({"dataset": OFFICIAL_DATASET, "config": config, "split": "latest", "offset": offset, "length": 100})
+        params = urlencode({"dataset": OFFICIAL_DATASET, "config": config, "split": "latest", "where": '"category"=\'overall\'', "offset": offset, "length": 100})
         page = fetch_json(f"{OFFICIAL_URL}?{params}", timeout=20, retries=1)
-        if not isinstance(page, dict) or not isinstance(page.get("rows"), list):
-            return None
+        if not isinstance(page, dict) or not isinstance(page.get("rows"), list) or page.get("partial"):
+            return invalid("missing or partial API response")
         total = page.get("num_rows_total")
-        if not isinstance(total, int) or not 10 <= total <= 10000 or (expected is not None and total != expected):
-            return None
+        if not isinstance(total, int) or not 10 <= total <= 2000 or (expected is not None and total != expected):
+            return invalid(f"unexpected filtered row count {total}")
         expected = total
         items = page["rows"]
         if not items or len(items) > min(100, expected - offset):
-            return None
-        if [i.get("row_idx") for i in items] != list(range(offset, offset + len(items))):
-            return None
-        rows.extend(item.get("row", {}) for item in items)
+            return invalid("incomplete pagination")
+        for item in items:
+            idx, row = item.get("row_idx"), item.get("row")
+            if not isinstance(idx, int) or idx < 0 or idx in seen_indices or not isinstance(row, dict) or row.get("category") != "overall":
+                return invalid("duplicate, invalid or non-overall row")
+            seen_indices.add(idx)
+            rows.append(row)
         offset += len(items)
-    overall = [r for r in rows if r.get("category") == "overall"]
     try:
-        dates = {date.fromisoformat(r["leaderboard_publish_date"]) for r in overall}
+        dates = {date.fromisoformat(r["leaderboard_publish_date"]) for r in rows}
         if len(dates) != 1:
-            return None
+            return invalid("mixed snapshot dates within overall")
         day = dates.pop()
         if not 0 <= (datetime.now(timezone.utc).date() - day).days <= OFFICIAL_MAX_AGE_DAYS:
-            return None
+            return invalid(f"stale snapshot {day}")
         entries = []
-        for r in overall:
-            rating = r["rating"]
-            votes = r["vote_count"]
-            rank = r["rank"]
-            if not isinstance(rating, (int, float)) or not math.isfinite(rating) or rating <= 0 or not isinstance(votes, int) or votes < 0 or not isinstance(rank, int) or rank <= 0 or not r["model_name"]:
-                return None
+        for r in rows:
+            rating, votes, rank = r["rating"], r.get("vote_count"), r["rank"]
+            if not isinstance(rating, (int, float)) or not math.isfinite(rating) or rating <= 0 or not isinstance(rank, int) or rank <= 0 or not r["model_name"]:
+                return invalid("invalid rating, rank or model name")
+            # Text data actually encodes vote_count as float64. Accept only
+            # integral values, and retain null as missing (not as zero).
+            if votes is not None:
+                if not isinstance(votes, (int, float)) or not math.isfinite(votes) or votes < 0 or int(votes) != votes:
+                    return invalid("invalid vote_count")
+                votes = int(votes)
             entries.append({"rank": rank, "model": r["model_name"], "vendor": r.get("organization", ""), "score": rating, "votes": votes})
-        if len(entries) < 10 or len({e["model"] for e in entries}) != len(entries):
-            return None
-        return day.isoformat(), sorted(entries, key=lambda e: e["rank"])
-    except (KeyError, ValueError, TypeError):
-        return None
+        # Same model name can have multiple rows. Only keep an unambiguous
+        # publisher identity and best observed rank; never infer a different model.
+        by_name = {}
+        ambiguous = set()
+        for e in sorted(entries, key=lambda e: e["rank"]):
+            if e["model"] in by_name and by_name[e["model"]]["vendor"] != e["vendor"]:
+                ambiguous.add(e["model"])
+            else:
+                by_name.setdefault(e["model"], e)
+        entries = [e for name, e in by_name.items() if name not in ambiguous]
+        if len(entries) < 10 or len(entries) < 0.9 * len(rows):
+            return invalid("insufficient unique models")
+        return day.isoformat(), entries
+    except (KeyError, ValueError, TypeError) as exc:
+        return invalid(f"schema mismatch: {exc}")
 
 
 def fetch_official_snapshot():
