@@ -75,7 +75,7 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 441598955236,
+    "openrouter_weekly_tokens": 351674335166,
     "openrouter_pricing": {
       "prompt": 4.0,
       "completion": 20.0
@@ -169,7 +169,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 4206658364144,
+    "openrouter_weekly_tokens": 4049778167891,
     "openrouter_pricing": {
       "prompt": 4.0,
       "completion": 20.0
@@ -367,7 +367,7 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 791085267821,
+    "openrouter_weekly_tokens": 721347325663,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -466,7 +466,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 1572407257648,
+    "openrouter_weekly_tokens": 1482012858908,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -565,7 +565,7 @@
       "console": "https://platform.openai.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 769893411313,
+    "openrouter_weekly_tokens": 687811450295,
     "openrouter_pricing": {
       "prompt": 1.0,
       "completion": 5.0
@@ -850,7 +850,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 388120469419,
+    "openrouter_weekly_tokens": 346354047299,
     "openrouter_pricing": {
       "prompt": 10.0,
       "completion": 50.0
@@ -954,7 +954,7 @@
       "output": 68,
       "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验）"
     },
-    "openrouter_weekly_tokens": 5824153088734,
+    "openrouter_weekly_tokens": 5825962677920,
     "openrouter_pricing": {
       "prompt": 0.3,
       "completion": 8.0
@@ -1048,7 +1048,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 4206658364144,
+    "openrouter_weekly_tokens": 4049778167891,
     "openrouter_pricing": {
       "prompt": 5.0,
       "completion": 25.0
@@ -1445,7 +1445,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 2750168459845,
+    "openrouter_weekly_tokens": 2715340990854,
     "openrouter_pricing": {
       "prompt": 0.1,
       "completion": 0.5
@@ -1829,7 +1829,7 @@
       "output": 8,
       "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1/¥4"
     },
-    "openrouter_weekly_tokens": 26876817166186,
+    "openrouter_weekly_tokens": 26718173036481,
     "openrouter_pricing": {
       "prompt": 0.04,
       "completion": 0.3
@@ -2200,7 +2200,7 @@
       "console": "https://aistudio.google.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 1346462585658,
+    "openrouter_weekly_tokens": 1295681634152,
     "openrouter_pricing": {
       "prompt": 0.83,
       "completion": 4.12
@@ -2297,7 +2297,7 @@
       "homepage": "https://thinkingmachines.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": 380484669896,
+    "openrouter_weekly_tokens": 486054605991,
     "openrouter_pricing": {
       "prompt": 0.19,
       "completion": 1.5
@@ -2398,7 +2398,7 @@
     },
     "license": "XiaomiMiMo License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 669525691907,
+    "openrouter_weekly_tokens": 674825282532,
     "openrouter_pricing": {
       "prompt": 0.43,
       "completion": 0.87
@@ -2579,7 +2579,7 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 2500107144550,
+    "openrouter_weekly_tokens": 2603669079279,
     "openrouter_pricing": {
       "prompt": 0.07,
       "completion": 0.3
@@ -2769,7 +2769,7 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 6504059570337,
+    "openrouter_weekly_tokens": 6460382959035,
     "openrouter_pricing": {
       "prompt": 0.07,
       "completion": 0.25
@@ -2870,7 +2870,7 @@
     },
     "license": "XiaomiMiMo License",
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 1519467304595,
+    "openrouter_weekly_tokens": 1534448388158,
     "openrouter_pricing": {
       "prompt": 0.14,
       "completion": 0.28
@@ -3242,7 +3242,7 @@
       "output": 27,
       "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 百炼快手万擎固定价"
     },
-    "openrouter_weekly_tokens": 611965158971,
+    "openrouter_weekly_tokens": 601997707234,
     "openrouter_pricing": {
       "prompt": 1.32,
       "completion": 3.96
@@ -3330,7 +3330,7 @@
       "output": 16.8,
       "source": "platform.minimaxi.com"
     },
-    "openrouter_weekly_tokens": 691087152629,
+    "openrouter_weekly_tokens": 680671195105,
     "openrouter_pricing": {
       "prompt": 0.3,
       "completion": 1.2
@@ -3668,7 +3668,7 @@
       "homepage": "https://thinkingmachines.ai"
     },
     "license": null,
-    "openrouter_weekly_tokens": 380484669896,
+    "openrouter_weekly_tokens": 486054605991,
     "openrouter_pricing": {
       "prompt": 0.36,
       "completion": 0.96
@@ -3858,7 +3858,7 @@
       "console": "https://build.nvidia.com"
     },
     "license": "NVIDIA Open License",
-    "openrouter_weekly_tokens": 283448167369,
+    "openrouter_weekly_tokens": 161343377000,
     "openrouter_pricing": {
       "prompt": 0.3,
       "completion": 1.2
@@ -4458,7 +4458,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 1572407257648,
+    "openrouter_weekly_tokens": 1482012858908,
     "openrouter_pricing": {
       "prompt": 2.0,
       "completion": 10.0
@@ -4953,7 +4953,7 @@
       "output": 8,
       "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1/¥4"
     },
-    "openrouter_weekly_tokens": 9557069753588,
+    "openrouter_weekly_tokens": 9263890392930,
     "openrouter_pricing": {
       "prompt": 0.05,
       "completion": 0.24
@@ -5036,7 +5036,7 @@
     },
     "license": null,
     "cn_pricing": null,
-    "openrouter_weekly_tokens": 9557069753588,
+    "openrouter_weekly_tokens": 9263890392930,
     "openrouter_pricing": {
       "prompt": 0.05,
       "completion": 0.24
@@ -5630,7 +5630,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 4206658364144,
+    "openrouter_weekly_tokens": 4049778167891,
     "openrouter_pricing": {
       "prompt": 5.0,
       "completion": 25.0
@@ -6256,7 +6256,7 @@
       "console": "https://console.anthropic.com"
     },
     "license": null,
-    "openrouter_weekly_tokens": 388120469419,
+    "openrouter_weekly_tokens": 346354047299,
     "openrouter_pricing": {
       "prompt": 10.0,
       "completion": 50.0
@@ -6457,7 +6457,7 @@
       "output": 28.0,
       "source": "open.bigmodel.cn/pricing"
     },
-    "openrouter_weekly_tokens": 254594678006,
+    "openrouter_weekly_tokens": 374480865009,
     "openrouter_pricing": {
       "prompt": 0.07,
       "completion": 5.2
@@ -6622,7 +6622,7 @@
       "output": 9,
       "source": "https://help.aliyun.com/zh/model-studio/model-pricing（北京，2026-12-30 核验） · 忙时；闲时 ¥1.5/¥4.5"
     },
-    "openrouter_weekly_tokens": 1490222229512,
+    "openrouter_weekly_tokens": 1441033268306,
     "openrouter_pricing": {
       "prompt": 0.06,
       "completion": 0.18
