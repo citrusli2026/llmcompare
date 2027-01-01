@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:10:11.285100+00:00",
+  "generated_at": "2027-01-01T23:26:02.714872+00:00",
   "version": "1.0",
   "manual_price_verified_at": "2026-12-30",
   "partial_update": true,
@@ -14,16 +14,16 @@
     },
     "openrouter": {
       "ok": true,
-      "cached": true,
+      "cached": false,
       "degraded": false,
       "error": null,
-      "coverage": 0.425,
+      "coverage": 0.438,
       "pricing_coverage": 0.849,
-      "data_as_of": "2026-12-31T23:18:59.775852+00:00"
+      "data_as_of": "2027-01-01T23:26:02.714952+00:00"
     },
     "arena": {
       "ok": true,
-      "cached": true,
+      "cached": false,
       "degraded": false,
       "error": null,
       "coverage": 0.671,
