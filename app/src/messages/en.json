@@ -8,7 +8,7 @@
     "brand": "LLMCompare"
   },
   "home": {
-    "badge": "Partial update Dec 31, 2026",
+    "badge": "Partial update Jan 1, 2027",
     "heroTitle": "AI Model Finder",
     "heroDesc": "60+ global AI models — intelligence ranking / hot picks, help you choose",
     "footer": "AI Model Finder — models ranked by intelligence and API call volume",
@@ -27,7 +27,7 @@
     "sceneAgentic": "Agent",
     "sceneAgenticDesc": "Tool use & task execution",
     "partialDataNotice": "Some sources are degraded. Benchmark scores may come from historical snapshots; prices and leaderboards refresh independently.",
-    "statsUpdatedValue": "12-31"
+    "statsUpdatedValue": "01-01"
   },
   "models": {
     "title": "Model Directory",
